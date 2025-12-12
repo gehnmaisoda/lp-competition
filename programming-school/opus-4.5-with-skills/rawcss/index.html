@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft Academy | 未経験から最短3ヶ月でWebエンジニアへ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========================================
+       SECTION 1: HERO
+       ======================================== -->
+  <section class="hero">
+    <div class="hero__grid-bg"></div>
+    <div class="hero__particles" id="particles"></div>
+
+    <header class="header">
+      <div class="header__logo">
+        <span class="header__logo-bracket">&lt;</span>
+        <span class="header__logo-text">CodeCraft</span>
+        <span class="header__logo-bracket">/&gt;</span>
+      </div>
+      <nav class="header__nav">
+        <a href="#features" class="header__nav-link">特徴</a>
+        <a href="#curriculum" class="header__nav-link">カリキュラム</a>
+        <a href="#voice" class="header__nav-link">受講生の声</a>
+        <a href="#faq" class="header__nav-link">FAQ</a>
+      </nav>
+      <a href="#form" class="header__cta">無料相談</a>
+    </header>
+
+    <div class="hero__content">
+      <div class="hero__text">
+        <div class="hero__badge-row">
+          <span class="hero__badge">
+            <span class="hero__badge-dot"></span>
+            受講者数 2,500名突破
+          </span>
+          <span class="hero__badge hero__badge--accent">
+            <span class="hero__badge-dot hero__badge-dot--accent"></span>
+            転職成功率 98.2%
+          </span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__title-line hero__title-line--1">
+            <span class="hero__title-bracket">&lt;</span>未経験から<span class="hero__title-bracket">/&gt;</span>
+          </span>
+          <span class="hero__title-line hero__title-line--2">
+            最短<span class="hero__title-accent">3</span>ヶ月で
+          </span>
+          <span class="hero__title-line hero__title-line--3">
+            <span class="hero__title-highlight">Webエンジニア</span>へ
+          </span>
+        </h1>
+
+        <p class="hero__subtitle">
+          <span class="hero__subtitle-terminal">$</span>
+          <span class="hero__subtitle-text" id="typewriter">仕事と両立できるオンライン完結型スクール</span>
+          <span class="hero__subtitle-cursor">|</span>
+        </p>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-number">98.2<span class="hero__stat-unit">%</span></span>
+            <span class="hero__stat-label">転職成功率</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">4.9<span class="hero__stat-unit">/5</span></span>
+            <span class="hero__stat-label">受講満足度</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">150<span class="hero__stat-unit">+</span></span>
+            <span class="hero__stat-label">提携企業数</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__form-wrapper" id="form">
+        <div class="hero__form-header">
+          <div class="hero__form-dots">
+            <span class="hero__form-dot hero__form-dot--red"></span>
+            <span class="hero__form-dot hero__form-dot--yellow"></span>
+            <span class="hero__form-dot hero__form-dot--green"></span>
+          </div>
+          <span class="hero__form-title">entry_form.tsx</span>
+        </div>
+        <form class="hero__form">
+          <h2 class="hero__form-heading">
+            <span class="hero__form-comment">// 無料体験レッスンに申し込む</span>
+          </h2>
+
+          <div class="hero__form-group">
+            <label class="hero__form-label">
+              <span class="hero__form-const">const</span> name <span class="hero__form-type">: string</span> =
+            </label>
+            <input type="text" class="hero__form-input" placeholder='"山田 太郎"' required>
+          </div>
+
+          <div class="hero__form-group">
+            <label class="hero__form-label">
+              <span class="hero__form-const">const</span> email <span class="hero__form-type">: string</span> =
+            </label>
+            <input type="email" class="hero__form-input" placeholder='"example@email.com"' required>
+          </div>
+
+          <div class="hero__form-group">
+            <label class="hero__form-label">
+              <span class="hero__form-const">const</span> interest <span class="hero__form-type">: Option</span> =
+            </label>
+            <select class="hero__form-select" required>
+              <option value="">選択してください</option>
+              <option value="document">資料請求</option>
+              <option value="counseling">無料カウンセリング</option>
+              <option value="trial">無料体験レッスン</option>
+            </select>
+          </div>
+
+          <button type="submit" class="hero__form-submit">
+            <span class="hero__form-submit-icon">→</span>
+            <span>submit()</span>
+          </button>
+
+          <p class="hero__form-note">
+            <span class="hero__form-comment">/* 30秒で完了・勧誘なし */</span>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div class="hero__scroll-indicator">
+      <span class="hero__scroll-text">Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECTION 2: PROBLEMS
+       ======================================== -->
+  <section class="problems" id="problems">
+    <div class="problems__container">
+      <div class="problems__header">
+        <span class="section-tag">PROBLEMS</span>
+        <h2 class="section-title">
+          <span class="section-title__line">こんな悩み、</span>
+          <span class="section-title__line section-title__line--accent">ありませんか？</span>
+        </h2>
+      </div>
+
+      <div class="problems__grid">
+        <div class="problem-card" data-delay="0">
+          <div class="problem-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+          </div>
+          <div class="problem-card__content">
+            <h3 class="problem-card__title">独学で挫折してしまった</h3>
+            <p class="problem-card__desc">何度も教材を買ったけど、途中で分からなくなって放置してしまう...</p>
+          </div>
+          <div class="problem-card__glow"></div>
+        </div>
+
+        <div class="problem-card" data-delay="1">
+          <div class="problem-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+          </div>
+          <div class="problem-card__content">
+            <h3 class="problem-card__title">仕事が忙しく、勉強時間が取れない</h3>
+            <p class="problem-card__desc">残業や休日出勤が多くて、まとまった学習時間を確保できない...</p>
+          </div>
+          <div class="problem-card__glow"></div>
+        </div>
+
+        <div class="problem-card" data-delay="2">
+          <div class="problem-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <path d="M12 17h.01"/>
+            </svg>
+          </div>
+          <div class="problem-card__content">
+            <h3 class="problem-card__title">何から学べばいいか分からない</h3>
+            <p class="problem-card__desc">HTML、CSS、JavaScript、React... 情報が多すぎて何から手をつければ...</p>
+          </div>
+          <div class="problem-card__glow"></div>
+        </div>
+
+        <div class="problem-card" data-delay="3">
+          <div class="problem-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="17" y1="11" x2="23" y2="11"/>
+            </svg>
+          </div>
+          <div class="problem-card__content">
+            <h3 class="problem-card__title">質問できる人がいない</h3>
+            <p class="problem-card__desc">エラーが出ても誰にも聞けず、検索しても解決できない...</p>
+          </div>
+          <div class="problem-card__glow"></div>
+        </div>
+      </div>
+
+      <div class="problems__solution">
+        <div class="problems__solution-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <polyline points="19,12 12,19 5,12"/>
+          </svg>
+        </div>
+        <div class="problems__solution-text">
+          <span class="problems__solution-label">SOLUTION</span>
+          <p class="problems__solution-copy">CodeCraft Academyが<br><span class="text-accent">すべて解決</span>します</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECTION 3: FEATURES & CURRICULUM
+       ======================================== -->
+  <section class="features" id="features">
+    <div class="features__container">
+      <div class="features__header">
+        <span class="section-tag">FEATURES</span>
+        <h2 class="section-title">
+          <span class="section-title__line">選ばれる</span>
+          <span class="section-title__line section-title__line--accent">4つの理由</span>
+        </h2>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature-card feature-card--large">
+          <div class="feature-card__number">01</div>
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="feature-card__title">マンツーマン<br>メンタリング</h3>
+          <p class="feature-card__desc">現役エンジニアがあなた専属のメンターとして、週1回のビデオ通話で進捗確認と課題解決をサポート。一人ひとりに合わせた学習プランを提案します。</p>
+          <div class="feature-card__tag">満足度 4.9/5.0</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__number">02</div>
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="feature-card__title">質問し放題<br>コミュニティ</h3>
+          <p class="feature-card__desc">Slackコミュニティで24時間質問OK。平均15分以内に回答が届きます。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__number">03</div>
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="16,18 22,12 16,6"/>
+                <polyline points="8,6 2,12 8,18"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="feature-card__title">実案件レベルの<br>カリキュラム</h3>
+          <p class="feature-card__desc">現場で求められるスキルを厳選。Git、チーム開発、コードレビューまで網羅。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__number">04</div>
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="feature-card__title">完全<br>オンライン</h3>
+          <p class="feature-card__desc">いつでもどこでも学習可能。通勤時間ゼロで効率的に学べます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM SECTION -->
+  <section class="curriculum" id="curriculum">
+    <div class="curriculum__container">
+      <div class="curriculum__header">
+        <span class="section-tag">CURRICULUM</span>
+        <h2 class="section-title">
+          <span class="section-title__line">3ヶ月で身につく</span>
+          <span class="section-title__line section-title__line--accent">実践カリキュラム</span>
+        </h2>
+      </div>
+
+      <div class="curriculum__timeline">
+        <div class="curriculum__line"></div>
+
+        <div class="curriculum__month">
+          <div class="curriculum__month-badge">
+            <span class="curriculum__month-num">01</span>
+            <span class="curriculum__month-label">MONTH</span>
+          </div>
+          <div class="curriculum__month-content">
+            <div class="curriculum__code-window">
+              <div class="curriculum__code-header">
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-filename">foundation.js</span>
+              </div>
+              <div class="curriculum__code-body">
+                <h3 class="curriculum__month-title">基礎文法マスター</h3>
+                <ul class="curriculum__month-list">
+                  <li><span class="code-keyword">import</span> { HTML, CSS } <span class="code-keyword">from</span> <span class="code-string">'web-basics'</span></li>
+                  <li><span class="code-keyword">import</span> { JavaScript } <span class="code-keyword">from</span> <span class="code-string">'programming'</span></li>
+                  <li><span class="code-keyword">import</span> { Git } <span class="code-keyword">from</span> <span class="code-string">'version-control'</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="curriculum__month">
+          <div class="curriculum__month-badge">
+            <span class="curriculum__month-num">02</span>
+            <span class="curriculum__month-label">MONTH</span>
+          </div>
+          <div class="curriculum__month-content">
+            <div class="curriculum__code-window">
+              <div class="curriculum__code-header">
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-filename">development.tsx</span>
+              </div>
+              <div class="curriculum__code-body">
+                <h3 class="curriculum__month-title">Webアプリ開発</h3>
+                <ul class="curriculum__month-list">
+                  <li><span class="code-keyword">import</span> { React } <span class="code-keyword">from</span> <span class="code-string">'react'</span></li>
+                  <li><span class="code-keyword">import</span> { Node, Express } <span class="code-keyword">from</span> <span class="code-string">'backend'</span></li>
+                  <li><span class="code-keyword">import</span> { Database } <span class="code-keyword">from</span> <span class="code-string">'sql'</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="curriculum__month">
+          <div class="curriculum__month-badge">
+            <span class="curriculum__month-num">03</span>
+            <span class="curriculum__month-label">MONTH</span>
+          </div>
+          <div class="curriculum__month-content">
+            <div class="curriculum__code-window">
+              <div class="curriculum__code-header">
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-dot"></span>
+                <span class="curriculum__code-filename">portfolio.prod.tsx</span>
+              </div>
+              <div class="curriculum__code-body">
+                <h3 class="curriculum__month-title">ポートフォリオ制作</h3>
+                <ul class="curriculum__month-list">
+                  <li><span class="code-keyword">export</span> { Portfolio } <span class="code-keyword">from</span> <span class="code-string">'./your-project'</span></li>
+                  <li><span class="code-keyword">deploy</span>({ platform: <span class="code-string">'production'</span> })</li>
+                  <li><span class="code-keyword">prepare</span>({ career: <span class="code-string">'engineer'</span> })</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="curriculum__support">
+        <h3 class="curriculum__support-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12,6 12,12 16,14"/>
+          </svg>
+          働きながらでも続けられる仕組み
+        </h3>
+        <div class="curriculum__support-grid">
+          <div class="curriculum__support-item">
+            <span class="curriculum__support-num">1日</span>
+            <span class="curriculum__support-text">2〜3時間</span>
+            <span class="curriculum__support-label">学習時間目安</span>
+          </div>
+          <div class="curriculum__support-item">
+            <span class="curriculum__support-num">平日</span>
+            <span class="curriculum__support-text">10:00-22:00</span>
+            <span class="curriculum__support-label">メンターサポート</span>
+          </div>
+          <div class="curriculum__support-item">
+            <span class="curriculum__support-num">24/7</span>
+            <span class="curriculum__support-text">質問対応</span>
+            <span class="curriculum__support-label">Slackコミュニティ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECTION 4: TESTIMONIALS
+       ======================================== -->
+  <section class="testimonials" id="voice">
+    <div class="testimonials__container">
+      <div class="testimonials__header">
+        <span class="section-tag">VOICE</span>
+        <h2 class="section-title">
+          <span class="section-title__line">受講生の</span>
+          <span class="section-title__line section-title__line--accent">リアルな声</span>
+        </h2>
+      </div>
+
+      <div class="testimonials__grid">
+        <div class="testimonial-card">
+          <div class="testimonial-card__header">
+            <div class="testimonial-card__avatar">
+              <span>YT</span>
+            </div>
+            <div class="testimonial-card__info">
+              <span class="testimonial-card__name">山田 太郎さん</span>
+              <span class="testimonial-card__age">28歳・元営業職</span>
+            </div>
+            <div class="testimonial-card__badge">転職成功</div>
+          </div>
+          <blockquote class="testimonial-card__quote">
+            "独学で3回挫折しましたが、メンターの的確なアドバイスのおかげで最後まで走り切れました。今では自社開発企業でエンジニアとして働いています。"
+          </blockquote>
+          <div class="testimonial-card__before-after">
+            <div class="testimonial-card__before">
+              <span class="testimonial-card__ba-label">Before</span>
+              <span class="testimonial-card__ba-text">営業職・年収380万</span>
+            </div>
+            <div class="testimonial-card__arrow">→</div>
+            <div class="testimonial-card__after">
+              <span class="testimonial-card__ba-label">After</span>
+              <span class="testimonial-card__ba-text">Webエンジニア・年収520万</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__header">
+            <div class="testimonial-card__avatar testimonial-card__avatar--accent">
+              <span>SK</span>
+            </div>
+            <div class="testimonial-card__info">
+              <span class="testimonial-card__name">佐藤 花子さん</span>
+              <span class="testimonial-card__age">32歳・元事務職</span>
+            </div>
+            <div class="testimonial-card__badge">転職成功</div>
+          </div>
+          <blockquote class="testimonial-card__quote">
+            "子育てしながら、夜の時間を使って学習。オンラインで完結するので、隙間時間を有効活用できました。今はフルリモートで働けて、子どもとの時間も増えました。"
+          </blockquote>
+          <div class="testimonial-card__before-after">
+            <div class="testimonial-card__before">
+              <span class="testimonial-card__ba-label">Before</span>
+              <span class="testimonial-card__ba-text">事務職・出社必須</span>
+            </div>
+            <div class="testimonial-card__arrow">→</div>
+            <div class="testimonial-card__after">
+              <span class="testimonial-card__ba-label">After</span>
+              <span class="testimonial-card__ba-text">フルリモートエンジニア</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__header">
+            <div class="testimonial-card__avatar testimonial-card__avatar--purple">
+              <span>TN</span>
+            </div>
+            <div class="testimonial-card__info">
+              <span class="testimonial-card__name">田中 健一さん</span>
+              <span class="testimonial-card__age">35歳・元飲食店勤務</span>
+            </div>
+            <div class="testimonial-card__badge">転職成功</div>
+          </div>
+          <blockquote class="testimonial-card__quote">
+            "35歳、未経験からの転職は不安でしたが、ポートフォリオのクオリティが評価されて希望の企業に内定。年齢は関係ないと実感しました。"
+          </blockquote>
+          <div class="testimonial-card__before-after">
+            <div class="testimonial-card__before">
+              <span class="testimonial-card__ba-label">Before</span>
+              <span class="testimonial-card__ba-text">飲食業・不規則勤務</span>
+            </div>
+            <div class="testimonial-card__arrow">→</div>
+            <div class="testimonial-card__after">
+              <span class="testimonial-card__ba-label">After</span>
+              <span class="testimonial-card__ba-text">Webエンジニア・土日休み</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials__stats">
+        <div class="testimonials__stat">
+          <span class="testimonials__stat-number">98.2<span class="testimonials__stat-unit">%</span></span>
+          <span class="testimonials__stat-label">転職成功率</span>
+        </div>
+        <div class="testimonials__stat">
+          <span class="testimonials__stat-number">4.9<span class="testimonials__stat-unit">/5</span></span>
+          <span class="testimonials__stat-label">受講満足度</span>
+        </div>
+        <div class="testimonials__stat">
+          <span class="testimonials__stat-number">120<span class="testimonials__stat-unit">万</span></span>
+          <span class="testimonials__stat-label">平均年収UP</span>
+        </div>
+        <div class="testimonials__stat">
+          <span class="testimonials__stat-number">50<span class="testimonials__stat-unit">名+</span></span>
+          <span class="testimonials__stat-label">現役エンジニア講師</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECTION 5: FAQ & FINAL CTA
+       ======================================== -->
+  <section class="faq" id="faq">
+    <div class="faq__container">
+      <div class="faq__header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">
+          <span class="section-title__line">よくある</span>
+          <span class="section-title__line section-title__line--accent">ご質問</span>
+        </h2>
+      </div>
+
+      <div class="faq__list">
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span class="faq__q-icon">Q</span>
+            <span class="faq__q-text">本当に未経験でも大丈夫ですか？</span>
+            <span class="faq__toggle">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>はい、受講生の約80%がプログラミング未経験からスタートしています。HTMLとは何かを知らない状態から始めた方も多く、基礎の基礎から丁寧にカリキュラムを設計しています。分からないことは何度でも質問できる環境なので、安心して学習を進められます。</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span class="faq__q-icon">Q</span>
+            <span class="faq__q-text">仕事と両立できますか？</span>
+            <span class="faq__toggle">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>多くの受講生が働きながら学習しています。1日2〜3時間の学習で、3ヶ月のカリキュラムを修了できるよう設計されています。平日夜や土日を活用して学習を進めている方がほとんどです。メンターとの面談も夜間（22時まで）に設定可能です。</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span class="faq__q-icon">Q</span>
+            <span class="faq__q-text">分割払いはできますか？</span>
+            <span class="faq__toggle">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>はい、最大24回までの分割払いに対応しています。月々約15,000円〜の負担でスタートできます。また、転職成功後に支払いを開始する「転職サポートプラン」もご用意しています。詳しくは無料カウンセリングでご相談ください。</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span class="faq__q-icon">Q</span>
+            <span class="faq__q-text">転職サポートの内容を教えてください</span>
+            <span class="faq__toggle">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>履歴書・職務経歴書の添削、ポートフォリオのブラッシュアップ、模擬面接、企業紹介まで一貫してサポートします。150社以上の提携企業から、あなたの希望に合った求人をご紹介。転職が決まるまで無期限でサポートを継続します。</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span class="faq__q-icon">Q</span>
+            <span class="faq__q-text">パソコンは必要ですか？スペックは？</span>
+            <span class="faq__toggle">+</span>
+          </button>
+          <div class="faq__answer">
+            <p>学習にはパソコンが必要です。Windows/Mac どちらでも問題ありません。推奨スペックは、メモリ8GB以上、ストレージ256GB以上（SSD推奨）です。購入相談も無料カウンセリングで承っています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="final-cta__bg">
+      <div class="final-cta__grid"></div>
+    </div>
+
+    <div class="final-cta__container">
+      <div class="final-cta__content">
+        <h2 class="final-cta__title">
+          <span class="final-cta__title-line">まずは<span class="text-accent">無料</span>で</span>
+          <span class="final-cta__title-line">始めてみませんか？</span>
+        </h2>
+        <p class="final-cta__subtitle">
+          カウンセリングは完全無料。<br>
+          無理な勧誘は一切ありません。
+        </p>
+
+        <div class="final-cta__benefits">
+          <div class="final-cta__benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20,6 9,17 4,12"/>
+            </svg>
+            <span>30分の無料カウンセリング</span>
+          </div>
+          <div class="final-cta__benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20,6 9,17 4,12"/>
+            </svg>
+            <span>学習プランの無料診断</span>
+          </div>
+          <div class="final-cta__benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20,6 9,17 4,12"/>
+            </svg>
+            <span>キャリア相談OK</span>
+          </div>
+        </div>
+
+        <a href="#form" class="final-cta__button">
+          <span class="final-cta__button-text">無料カウンセリングを予約する</span>
+          <span class="final-cta__button-arrow">→</span>
+        </a>
+
+        <p class="final-cta__note">
+          <span class="code-comment">// 今なら特典: オリジナル学習ロードマップをプレゼント</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__top">
+        <div class="footer__logo">
+          <span class="footer__logo-bracket">&lt;</span>
+          <span class="footer__logo-text">CodeCraft</span>
+          <span class="footer__logo-bracket">/&gt;</span>
+        </div>
+        <p class="footer__tagline">未経験から、プロのエンジニアへ。</p>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2024 CodeCraft Academy. All rights reserved.</p>
+        <div class="footer__links">
+          <a href="#">利用規約</a>
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">特定商取引法に基づく表記</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Typewriter effect
+    document.addEventListener('DOMContentLoaded', () => {
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq__question');
+      faqItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const parent = item.parentElement;
+          const isOpen = parent.classList.contains('faq__item--open');
+
+          // Close all
+          document.querySelectorAll('.faq__item').forEach(i => i.classList.remove('faq__item--open'));
+
+          // Toggle current
+          if (!isOpen) {
+            parent.classList.add('faq__item--open');
+          }
+        });
+      });
+
+      // Scroll animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.problem-card, .feature-card, .testimonial-card, .curriculum__month, .faq__item').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Particle background effect
+      const particles = document.getElementById('particles');
+      if (particles) {
+        for (let i = 0; i < 50; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.top = Math.random() * 100 + '%';
+          particle.style.animationDelay = Math.random() * 5 + 's';
+          particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+          particles.appendChild(particle);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

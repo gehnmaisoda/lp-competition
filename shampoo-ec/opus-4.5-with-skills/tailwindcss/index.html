@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOTANICA LUXE | サロン級ヘアケアで、指通りさらさらのツヤ髪へ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'botanical': {
+              50: '#f7faf8',
+              100: '#e8f0ec',
+              200: '#d1e1d9',
+              300: '#a8c7b8',
+              400: '#78a68f',
+              500: '#558670',
+              600: '#436c59',
+              700: '#385749',
+              800: '#2f473c',
+              900: '#0F4C3A',
+              950: '#0a2e24',
+            },
+            'gold': {
+              50: '#fdfbf5',
+              100: '#f9f3e3',
+              200: '#f2e4c3',
+              300: '#e8cf98',
+              400: '#dbb86a',
+              500: '#C4A35A',
+              600: '#a88539',
+              700: '#8c6a2e',
+              800: '#73552a',
+              900: '#5f4726',
+            },
+            'cream': '#FBF9F6',
+            'rose-beige': '#E8D5C4',
+          },
+          fontFamily: {
+            'display': ['Cormorant Garamond', 'Playfair Display', 'serif'],
+            'body': ['Noto Sans JP', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #FBF9F6;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+    }
+
+    /* Hero wave animation */
+    @keyframes wave {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      25% { transform: translateX(-15px) translateY(5px); }
+      50% { transform: translateX(0) translateY(10px); }
+      75% { transform: translateX(15px) translateY(5px); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes drawLine {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(196, 163, 90, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(196, 163, 90, 0.6); }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animate-fade-in-scale {
+      animation: fadeInScale 1.2s ease-out forwards;
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-wave {
+      animation: wave 8s ease-in-out infinite;
+    }
+
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; }
+    .delay-800 { animation-delay: 0.8s; }
+
+    /* Organic shapes */
+    .organic-blob {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    .organic-blob-2 {
+      border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #0F4C3A 0%, #558670 50%, #C4A35A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Decorative line */
+    .decorative-line::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #C4A35A, transparent);
+    }
+
+    /* Card hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(15, 76, 58, 0.15);
+    }
+
+    /* Button styles */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -10px rgba(15, 76, 58, 0.4);
+    }
+
+    /* Noise texture overlay */
+    .noise-overlay::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Process arrow */
+    .process-arrow {
+      position: relative;
+    }
+
+    .process-arrow::after {
+      content: '→';
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #C4A35A;
+      font-size: 1.5rem;
+    }
+
+    .process-arrow:last-child::after {
+      display: none;
+    }
+
+    /* Review card */
+    .review-card {
+      position: relative;
+    }
+
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      color: rgba(196, 163, 90, 0.2);
+      line-height: 1;
+    }
+
+    /* Scroll indicator */
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    .scroll-indicator {
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    /* Section reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Decorative botanical elements */
+    .leaf-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q45 20 30 55 Q15 20 30 5' fill='none' stroke='%230F4C3A' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="text-botanical-900 overflow-x-hidden">
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="relative min-h-screen flex items-center overflow-hidden noise-overlay">
+    <!-- Background decorative elements -->
+    <div class="absolute inset-0 overflow-hidden">
+      <!-- Gradient mesh background -->
+      <div class="absolute top-0 right-0 w-[800px] h-[800px] opacity-30">
+        <div class="absolute inset-0 bg-gradient-to-br from-botanical-200 via-rose-beige to-gold-100 organic-blob animate-wave"></div>
+      </div>
+      <div class="absolute bottom-0 left-0 w-[600px] h-[600px] opacity-20">
+        <div class="absolute inset-0 bg-gradient-to-tr from-botanical-300 via-botanical-100 to-transparent organic-blob-2 animate-wave delay-300"></div>
+      </div>
+
+      <!-- Floating botanical circles -->
+      <div class="absolute top-20 left-[10%] w-32 h-32 rounded-full bg-gradient-to-br from-gold-200/40 to-transparent animate-float"></div>
+      <div class="absolute bottom-40 right-[15%] w-24 h-24 rounded-full bg-gradient-to-br from-botanical-200/50 to-transparent animate-float delay-500"></div>
+      <div class="absolute top-1/3 right-[8%] w-16 h-16 rounded-full bg-gradient-to-br from-rose-beige/60 to-transparent animate-float delay-700"></div>
+
+      <!-- Gold accent lines -->
+      <div class="absolute top-1/4 left-0 w-40 h-[1px] bg-gradient-to-r from-transparent via-gold-400/40 to-transparent"></div>
+      <div class="absolute bottom-1/3 right-0 w-60 h-[1px] bg-gradient-to-l from-transparent via-gold-400/40 to-transparent"></div>
+    </div>
+
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Left: Copy -->
+        <div class="order-2 lg:order-1">
+          <p class="font-display italic text-gold-600 text-lg md:text-xl mb-4 opacity-0 animate-fade-in-up" style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+            Natural Hair Care Collection
+          </p>
+
+          <h1 class="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-tight mb-6 opacity-0 animate-fade-in-up" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+            乾燥ダメージ髪が、<br>
+            <span class="gradient-text">指通りさらさらの</span><br>
+            <span class="relative inline-block">
+              ツヤ髪に。
+              <span class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400"></span>
+            </span>
+          </h1>
+
+          <p class="text-lg md:text-xl text-botanical-700 mb-8 max-w-lg opacity-0 animate-fade-in-up" style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+            サロン級ケアを、毎日のバスタイムで。<br>
+            厳選されたボタニカル成分が、<br>
+            あなたの髪を内側から美しく整えます。
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 opacity-0 animate-fade-in-up" style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+            <a href="#purchase" class="btn-primary inline-flex items-center justify-center px-8 py-4 bg-botanical-900 text-cream rounded-full font-medium text-lg hover:bg-botanical-800 animate-pulse-glow">
+              <span>今すぐ購入</span>
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <div class="inline-flex items-center justify-center px-6 py-4 border-2 border-gold-500 text-gold-700 rounded-full font-bold text-lg bg-white/50 backdrop-blur-sm">
+              <span class="text-sm font-normal mr-2">初回限定</span>
+              <span class="text-2xl">50%OFF</span>
+            </div>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="flex flex-wrap gap-6 mt-10 opacity-0 animate-fade-in-up" style="animation-delay: 1s; animation-fill-mode: forwards;">
+            <div class="flex items-center gap-2 text-sm text-botanical-600">
+              <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              送料無料
+            </div>
+            <div class="flex items-center gap-2 text-sm text-botanical-600">
+              <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              30日間返金保証
+            </div>
+            <div class="flex items-center gap-2 text-sm text-botanical-600">
+              <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              日本製
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Product Image -->
+        <div class="order-1 lg:order-2 relative">
+          <div class="relative z-10 opacity-0 animate-fade-in-scale" style="animation-delay: 0.3s; animation-fill-mode: forwards;">
+            <!-- Product image placeholder -->
+            <div class="relative aspect-[3/4] max-w-md mx-auto">
+              <!-- Decorative circle behind product -->
+              <div class="absolute inset-0 m-auto w-[85%] h-[85%] rounded-full bg-gradient-to-br from-botanical-100 via-cream to-rose-beige/50 animate-float"></div>
+
+              <!-- Main product visual -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="relative w-[70%]">
+                  <!-- Shampoo bottle illustration -->
+                  <div class="relative bg-gradient-to-b from-botanical-800 via-botanical-900 to-botanical-950 rounded-t-[40%] rounded-b-3xl aspect-[1/2.2] shadow-2xl overflow-hidden">
+                    <!-- Bottle shine effect -->
+                    <div class="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-white/20 to-transparent"></div>
+                    <!-- Label area -->
+                    <div class="absolute inset-x-4 top-1/4 bottom-1/4 bg-cream/95 rounded-lg flex flex-col items-center justify-center p-4 shadow-inner">
+                      <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 mb-2 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                      </div>
+                      <p class="font-display text-xl text-botanical-900 font-semibold tracking-wider">BOTANICA</p>
+                      <p class="font-display text-sm text-gold-600 italic">LUXE</p>
+                      <div class="w-16 h-[1px] bg-gold-400 my-2"></div>
+                      <p class="text-[10px] text-botanical-600 tracking-widest">REPAIR SHAMPOO</p>
+                    </div>
+                    <!-- Pump top -->
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-8 h-10 bg-gradient-to-b from-gold-400 to-gold-600 rounded-t-full"></div>
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-4 h-6 bg-gradient-to-b from-gold-300 to-gold-500 rounded-t-lg"></div>
+                  </div>
+
+                  <!-- Shimmer effect -->
+                  <div class="absolute inset-0 animate-shimmer rounded-t-[40%] rounded-b-3xl"></div>
+                </div>
+              </div>
+
+              <!-- Floating ingredients -->
+              <div class="absolute top-10 -left-4 bg-white/80 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-lg animate-float delay-200">
+                <p class="text-xs text-botanical-600 font-medium">🌿 アルガンオイル配合</p>
+              </div>
+              <div class="absolute bottom-20 -right-4 bg-white/80 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-lg animate-float delay-500">
+                <p class="text-xs text-botanical-600 font-medium">✨ サロン品質</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 scroll-indicator">
+      <span class="text-xs text-botanical-500 tracking-widest">SCROLL</span>
+      <svg class="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ========== SECTION 2: 悩み共感 & NGケアの指摘 ========== -->
+  <section class="py-24 lg:py-32 relative overflow-hidden">
+    <!-- Background texture -->
+    <div class="absolute inset-0 bg-gradient-to-b from-cream via-botanical-50/50 to-cream"></div>
+    <div class="absolute inset-0 leaf-pattern opacity-30"></div>
+
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <p class="font-display italic text-gold-600 text-lg mb-4">Why your hair isn't improving</p>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-6 relative inline-block decorative-line">
+          こんなお悩み、<br class="sm:hidden">ありませんか？
+        </h2>
+      </div>
+
+      <!-- Pain points grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div class="reveal card-hover bg-white/80 backdrop-blur-sm rounded-3xl p-8 text-center border border-botanical-100 shadow-sm" style="animation-delay: 0.1s;">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-beige/50 to-gold-100/50 flex items-center justify-center">
+            <svg class="w-10 h-10 text-botanical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2 text-botanical-900">パサつき</h3>
+          <p class="text-sm text-botanical-600">毛先がパサパサで<br>まとまらない</p>
+        </div>
+
+        <div class="reveal card-hover bg-white/80 backdrop-blur-sm rounded-3xl p-8 text-center border border-botanical-100 shadow-sm" style="animation-delay: 0.2s;">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-beige/50 to-gold-100/50 flex items-center justify-center">
+            <svg class="w-10 h-10 text-botanical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2 text-botanical-900">うねり</h3>
+          <p class="text-sm text-botanical-600">湿気でうねって<br>スタイリングが決まらない</p>
+        </div>
+
+        <div class="reveal card-hover bg-white/80 backdrop-blur-sm rounded-3xl p-8 text-center border border-botanical-100 shadow-sm" style="animation-delay: 0.3s;">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-beige/50 to-gold-100/50 flex items-center justify-center">
+            <svg class="w-10 h-10 text-botanical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2 text-botanical-900">カラーダメージ</h3>
+          <p class="text-sm text-botanical-600">繰り返しのカラーで<br>髪がボロボロに</p>
+        </div>
+
+        <div class="reveal card-hover bg-white/80 backdrop-blur-sm rounded-3xl p-8 text-center border border-botanical-100 shadow-sm" style="animation-delay: 0.4s;">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-beige/50 to-gold-100/50 flex items-center justify-center">
+            <svg class="w-10 h-10 text-botanical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2 text-botanical-900">頭皮トラブル</h3>
+          <p class="text-sm text-botanical-600">かゆみやフケが<br>気になる</p>
+        </div>
+      </div>
+
+      <!-- Problem statement -->
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="relative bg-white rounded-[2rem] p-10 lg:p-14 shadow-xl border border-botanical-100 overflow-hidden">
+          <!-- Decorative elements -->
+          <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-gold-100/50 to-transparent rounded-bl-full"></div>
+          <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-botanical-100/50 to-transparent rounded-tr-full"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-start gap-6">
+              <div class="hidden sm:block flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-3xl shadow-lg">
+                <span class="text-cream">?</span>
+              </div>
+              <div>
+                <h3 class="font-display text-2xl lg:text-3xl font-semibold mb-6 text-botanical-900">
+                  なぜ市販のシャンプーでは<br class="sm:hidden">ダメなのか
+                </h3>
+                <div class="space-y-4 text-botanical-700">
+                  <p class="leading-relaxed">
+                    一般的な市販シャンプーには、<span class="font-semibold text-botanical-900">洗浄力の強い成分</span>が含まれていることがあります。確かに汚れはしっかり落ちますが、髪に必要な潤いまで奪ってしまうことも。
+                  </p>
+                  <p class="leading-relaxed">
+                    その結果、<span class="font-semibold text-botanical-900">髪は乾燥してパサつき</span>、キューティクルが傷んでツヤを失ってしまいます。
+                  </p>
+                  <div class="bg-botanical-50 rounded-2xl p-6 mt-6 border-l-4 border-gold-500">
+                    <p class="font-display text-lg text-botanical-900 font-medium">
+                      💡 あなたの髪がまとまらない本当の理由
+                    </p>
+                    <p class="mt-2 text-sm">
+                      髪の内部の水分・油分バランスが崩れると、キューティクルが開いたままになり、うねりやパサつきの原因に。必要なのは「やさしく洗いながら補修する」ケアです。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SECTION 3: 商品の特徴・成分・メカニズム ========== -->
+  <section class="py-24 lg:py-32 relative overflow-hidden bg-botanical-900 text-cream">
+    <!-- Background decorations -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-20 left-10 w-64 h-64 rounded-full bg-botanical-800/50 blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-gold-900/30 blur-3xl"></div>
+    </div>
+
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <p class="font-display italic text-gold-400 text-lg mb-4">Science meets Nature</p>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-6">
+          BOTANICA LUXE<br class="sm:hidden">
+          <span class="text-gold-400">3つのこだわり</span>
+        </h2>
+      </div>
+
+      <!-- Features grid -->
+      <div class="grid lg:grid-cols-3 gap-8 mb-20">
+        <!-- Feature 1 -->
+        <div class="reveal card-hover group" style="animation-delay: 0.1s;">
+          <div class="relative bg-botanical-800/50 backdrop-blur-sm rounded-3xl p-8 lg:p-10 border border-botanical-700/50 h-full">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-gold-500/20 to-transparent rounded-bl-full transition-all group-hover:w-32 group-hover:h-32"></div>
+
+            <div class="text-gold-400 font-display text-6xl font-light mb-4">01</div>
+            <h3 class="font-display text-2xl font-semibold mb-4">低刺激洗浄</h3>
+            <p class="text-botanical-200 mb-6 leading-relaxed">
+              アミノ酸系の優しい洗浄成分を採用。必要な潤いを残しながら、汚れだけをしっかりオフ。頭皮と髪に負担をかけません。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ココイルグルタミン酸Na</span>
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ラウロイルメチルアラニンNa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="reveal card-hover group" style="animation-delay: 0.2s;">
+          <div class="relative bg-botanical-800/50 backdrop-blur-sm rounded-3xl p-8 lg:p-10 border border-botanical-700/50 h-full">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-gold-500/20 to-transparent rounded-bl-full transition-all group-hover:w-32 group-hover:h-32"></div>
+
+            <div class="text-gold-400 font-display text-6xl font-light mb-4">02</div>
+            <h3 class="font-display text-2xl font-semibold mb-4">高濃度補修成分</h3>
+            <p class="text-botanical-200 mb-6 leading-relaxed">
+              厳選されたボタニカルオイルと補修エキスが、髪の内部まで浸透。ダメージを受けた部分を集中的にケアします。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">アルガンオイル</span>
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ケラチン</span>
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ヒアルロン酸</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="reveal card-hover group" style="animation-delay: 0.3s;">
+          <div class="relative bg-botanical-800/50 backdrop-blur-sm rounded-3xl p-8 lg:p-10 border border-botanical-700/50 h-full">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-gold-500/20 to-transparent rounded-bl-full transition-all group-hover:w-32 group-hover:h-32"></div>
+
+            <div class="text-gold-400 font-display text-6xl font-light mb-4">03</div>
+            <h3 class="font-display text-2xl font-semibold mb-4">癒しの香り</h3>
+            <p class="text-botanical-200 mb-6 leading-relaxed">
+              天然精油をブレンドした上品なフローラルの香り。バスタイムが至福のリラックスタイムに変わります。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ローズ</span>
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ジャスミン</span>
+              <span class="px-3 py-1 bg-botanical-700/50 rounded-full text-xs text-botanical-200">ベルガモット</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hair transformation process -->
+      <div class="reveal max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <h3 class="font-display text-2xl font-semibold mb-2">髪が変わる4ステップ</h3>
+          <p class="text-botanical-300">毎日のシャンプーで、サロン帰りのような仕上がりへ</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0">
+          <!-- Step 1 -->
+          <div class="relative text-center px-4 lg:process-arrow">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+              <svg class="w-10 h-10 text-botanical-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <p class="font-display text-lg font-semibold text-gold-400 mb-1">STEP 1</p>
+            <p class="font-display text-xl font-semibold mb-2">洗う</p>
+            <p class="text-sm text-botanical-300">優しく汚れをオフ</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative text-center px-4 lg:process-arrow">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+              <svg class="w-10 h-10 text-botanical-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <p class="font-display text-lg font-semibold text-gold-400 mb-1">STEP 2</p>
+            <p class="font-display text-xl font-semibold mb-2">補修</p>
+            <p class="text-sm text-botanical-300">成分が内部に浸透</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative text-center px-4 lg:process-arrow">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+              <svg class="w-10 h-10 text-botanical-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <p class="font-display text-lg font-semibold text-gold-400 mb-1">STEP 3</p>
+            <p class="font-display text-xl font-semibold mb-2">コーティング</p>
+            <p class="text-sm text-botanical-300">キューティクルを保護</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative text-center px-4">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+              <svg class="w-10 h-10 text-botanical-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <p class="font-display text-lg font-semibold text-gold-400 mb-1">STEP 4</p>
+            <p class="font-display text-xl font-semibold mb-2">まとまり</p>
+            <p class="text-sm text-botanical-300">ツヤとまとまりが続く</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety badges -->
+      <div class="reveal mt-16 flex flex-wrap justify-center gap-6 lg:gap-10">
+        <div class="flex items-center gap-3 bg-botanical-800/50 rounded-full px-6 py-3 border border-botanical-700/50">
+          <svg class="w-6 h-6 text-gold-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span class="font-medium">ノンシリコン</span>
+        </div>
+        <div class="flex items-center gap-3 bg-botanical-800/50 rounded-full px-6 py-3 border border-botanical-700/50">
+          <svg class="w-6 h-6 text-gold-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span class="font-medium">パラベンフリー</span>
+        </div>
+        <div class="flex items-center gap-3 bg-botanical-800/50 rounded-full px-6 py-3 border border-botanical-700/50">
+          <svg class="w-6 h-6 text-gold-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span class="font-medium">サルフェートフリー</span>
+        </div>
+        <div class="flex items-center gap-3 bg-botanical-800/50 rounded-full px-6 py-3 border border-botanical-700/50">
+          <svg class="w-6 h-6 text-gold-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span class="font-medium">日本製</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SECTION 4: お客様の声・ビフォーアフター ========== -->
+  <section class="py-24 lg:py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-cream via-white to-cream"></div>
+
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <p class="font-display italic text-gold-600 text-lg mb-4">Customer Reviews</p>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-6 relative inline-block decorative-line">
+          お客様の声
+        </h2>
+        <p class="text-botanical-600 mt-8">実際にご使用いただいた方々からの感想をご紹介します</p>
+      </div>
+
+      <!-- Before/After showcase -->
+      <div class="reveal max-w-4xl mx-auto mb-20">
+        <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden border border-botanical-100">
+          <div class="grid md:grid-cols-2">
+            <!-- Before -->
+            <div class="relative p-8 lg:p-12 bg-gradient-to-br from-botanical-50 to-rose-beige/30">
+              <div class="absolute top-6 left-6 bg-botanical-600 text-cream px-4 py-1 rounded-full text-sm font-medium">BEFORE</div>
+              <div class="aspect-[4/5] bg-gradient-to-b from-botanical-200/50 to-botanical-100/30 rounded-2xl flex items-center justify-center mt-8">
+                <!-- Before hair illustration -->
+                <div class="text-center">
+                  <div class="w-32 h-48 mx-auto relative">
+                    <!-- Frizzy hair illustration -->
+                    <div class="absolute inset-0 flex flex-col items-center">
+                      <div class="w-16 h-16 rounded-full bg-rose-beige border-4 border-botanical-200"></div>
+                      <svg class="w-32 h-32 text-botanical-300 -mt-2" viewBox="0 0 100 100">
+                        <path d="M20 20 Q30 60 25 100" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M35 15 Q45 55 35 100" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M50 10 Q55 50 50 100" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M65 15 Q55 55 65 100" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M80 20 Q70 60 75 100" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Frizz lines -->
+                        <path d="M15 40 Q20 35 15 50" stroke="currentColor" fill="none" stroke-width="2"/>
+                        <path d="M85 45 Q80 40 85 55" stroke="currentColor" fill="none" stroke-width="2"/>
+                        <path d="M25 70 Q30 65 25 80" stroke="currentColor" fill="none" stroke-width="2"/>
+                        <path d="M75 75 Q70 70 75 85" stroke="currentColor" fill="none" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="text-botanical-500 text-sm mt-4">パサつき・うねり</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- After -->
+            <div class="relative p-8 lg:p-12 bg-gradient-to-br from-gold-50 to-cream">
+              <div class="absolute top-6 left-6 bg-gold-500 text-cream px-4 py-1 rounded-full text-sm font-medium">AFTER</div>
+              <div class="aspect-[4/5] bg-gradient-to-b from-gold-100/50 to-gold-50/30 rounded-2xl flex items-center justify-center mt-8">
+                <!-- After hair illustration -->
+                <div class="text-center">
+                  <div class="w-32 h-48 mx-auto relative">
+                    <!-- Smooth hair illustration -->
+                    <div class="absolute inset-0 flex flex-col items-center">
+                      <div class="w-16 h-16 rounded-full bg-rose-beige border-4 border-gold-200"></div>
+                      <svg class="w-32 h-32 text-botanical-600 -mt-2" viewBox="0 0 100 100">
+                        <defs>
+                          <linearGradient id="hairGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#385749"/>
+                            <stop offset="100%" style="stop-color:#558670"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M20 20 Q25 60 23 100" stroke="url(#hairGradient)" fill="none" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M32 15 Q35 55 33 100" stroke="url(#hairGradient)" fill="none" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M44 12 Q47 52 45 100" stroke="url(#hairGradient)" fill="none" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M56 12 Q53 52 55 100" stroke="url(#hairGradient)" fill="none" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M68 15 Q65 55 67 100" stroke="url(#hairGradient)" fill="none" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M80 20 Q75 60 77 100" stroke="url(#hairGradient)" fill="none" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Shine lines -->
+                        <path d="M35 30 L38 40" stroke="#C4A35A" fill="none" stroke-width="2" opacity="0.6"/>
+                        <path d="M55 35 L58 45" stroke="#C4A35A" fill="none" stroke-width="2" opacity="0.6"/>
+                        <path d="M45 55 L48 65" stroke="#C4A35A" fill="none" stroke-width="2" opacity="0.6"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="text-gold-600 text-sm mt-4 font-medium">ツヤ・まとまり</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 bg-botanical-50 text-center">
+            <p class="text-botanical-700">
+              <span class="font-semibold">※使用開始から約1ヶ月後の変化イメージです</span><br>
+              <span class="text-sm">効果には個人差があります</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer reviews -->
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <!-- Review 1 -->
+        <div class="reveal review-card card-hover bg-white rounded-3xl p-8 shadow-lg border border-botanical-100" style="animation-delay: 0.1s;">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-botanical-700 leading-relaxed mb-6">
+            カラーを繰り返してパサパサだった髪が、使い始めて2週間で見違えるように！朝のスタイリングが本当に楽になりました。香りも上品で、バスタイムが癒しの時間です。
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-botanical-200 to-rose-beige flex items-center justify-center">
+              <span class="font-display text-botanical-700 font-semibold">M</span>
+            </div>
+            <div>
+              <p class="font-medium text-botanical-900">M.K 様</p>
+              <p class="text-sm text-botanical-500">30代・カラーダメージ髪</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="reveal review-card card-hover bg-white rounded-3xl p-8 shadow-lg border border-botanical-100" style="animation-delay: 0.2s;">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-botanical-700 leading-relaxed mb-6">
+            くせ毛で悩んでいましたが、このシャンプーに変えてから髪が素直に！湿気の多い日も広がりにくくなりました。頭皮の乾燥も気にならなくなって、大満足です。
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-botanical-200 to-rose-beige flex items-center justify-center">
+              <span class="font-display text-botanical-700 font-semibold">Y</span>
+            </div>
+            <div>
+              <p class="font-medium text-botanical-900">Y.S 様</p>
+              <p class="text-sm text-botanical-500">40代・くせ毛・乾燥肌</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="reveal review-card card-hover bg-white rounded-3xl p-8 shadow-lg border border-botanical-100" style="animation-delay: 0.3s;">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-botanical-700 leading-relaxed mb-6">
+            美容師さんに「髪質変わった？」と聞かれました！サロン帰りのようなサラサラ感が毎日続くのが嬉しいです。リピート確定です！
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-botanical-200 to-rose-beige flex items-center justify-center">
+              <span class="font-display text-botanical-700 font-semibold">A</span>
+            </div>
+            <div>
+              <p class="font-medium text-botanical-900">A.T 様</p>
+              <p class="text-sm text-botanical-500">20代・細毛・軟毛</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expert comment -->
+      <div class="reveal max-w-3xl mx-auto">
+        <div class="bg-gradient-to-br from-botanical-900 to-botanical-800 rounded-3xl p-8 lg:p-12 text-cream relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-gold-500/10 to-transparent rounded-bl-full"></div>
+
+          <div class="relative z-10 flex flex-col lg:flex-row gap-8 items-center lg:items-start">
+            <div class="flex-shrink-0">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 p-1">
+                <div class="w-full h-full rounded-full bg-botanical-800 flex items-center justify-center">
+                  <svg class="w-12 h-12 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="px-3 py-1 bg-gold-500/20 rounded-full text-gold-400 text-sm font-medium">美容師監修</span>
+              </div>
+              <p class="text-lg leading-relaxed mb-6 text-botanical-100">
+                「BOTANICA LUXEは、サロンでも使用したいと思えるクオリティです。アミノ酸系の優しい洗浄成分と、髪の内部まで届く補修成分のバランスが素晴らしい。毎日使うものだからこそ、髪と頭皮に優しい成分にこだわることが大切です。」
+              </p>
+              <div>
+                <p class="font-display text-xl font-semibold text-cream">田中 美咲</p>
+                <p class="text-sm text-botanical-300">表参道 LUXE HAIR 代表 / トップスタイリスト</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SECTION 5: 購入ブロック ========== -->
+  <section id="purchase" class="py-24 lg:py-32 relative overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0 bg-gradient-to-b from-cream via-gold-50/30 to-cream"></div>
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-0 left-0 w-full h-full leaf-pattern"></div>
+    </div>
+
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <p class="font-display italic text-gold-600 text-lg mb-4">Special Offer</p>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-6 relative inline-block decorative-line">
+          今だけの特別価格
+        </h2>
+        <p class="text-botanical-600 mt-8 max-w-2xl mx-auto">
+          初めての方限定で、特別価格でお試しいただけます。<br>
+          30日間の返金保証付きで、安心してお試しください。
+        </p>
+      </div>
+
+      <!-- Pricing cards -->
+      <div class="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+        <!-- Single item -->
+        <div class="reveal card-hover" style="animation-delay: 0.1s;">
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-botanical-100 h-full flex flex-col">
+            <div class="text-center mb-6">
+              <h3 class="font-display text-xl font-semibold text-botanical-900 mb-2">単品購入</h3>
+              <p class="text-sm text-botanical-500">まずはお試し</p>
+            </div>
+
+            <div class="text-center mb-6">
+              <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="text-sm text-botanical-400 line-through">¥4,980</span>
+                <span class="px-2 py-0.5 bg-gold-100 text-gold-700 rounded text-xs font-medium">20%OFF</span>
+              </div>
+              <div class="flex items-baseline justify-center">
+                <span class="text-sm text-botanical-600">¥</span>
+                <span class="font-display text-5xl font-bold text-botanical-900">3,980</span>
+                <span class="text-sm text-botanical-600 ml-1">(税込)</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-grow">
+              <li class="flex items-center gap-3 text-sm text-botanical-700">
+                <svg class="w-5 h-5 text-botanical-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                シャンプー 400ml × 1本
+              </li>
+              <li class="flex items-center gap-3 text-sm text-botanical-700">
+                <svg class="w-5 h-5 text-botanical-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                送料無料
+              </li>
+            </ul>
+
+            <a href="#" class="block w-full text-center py-4 border-2 border-botanical-900 text-botanical-900 rounded-full font-medium hover:bg-botanical-900 hover:text-cream transition-colors">
+              単品で購入する
+            </a>
+          </div>
+        </div>
+
+        <!-- Subscription - Featured -->
+        <div class="reveal lg:-mt-4 lg:mb-4" style="animation-delay: 0.2s;">
+          <div class="relative bg-gradient-to-b from-botanical-900 to-botanical-800 rounded-3xl p-8 shadow-2xl text-cream h-full flex flex-col">
+            <!-- Popular badge -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-gold-400 to-gold-600 text-botanical-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+              一番人気
+            </div>
+
+            <div class="text-center mb-6 mt-4">
+              <h3 class="font-display text-xl font-semibold mb-2">定期コース</h3>
+              <p class="text-sm text-botanical-300">お得に続ける</p>
+            </div>
+
+            <div class="text-center mb-6">
+              <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="text-sm text-botanical-400 line-through">¥4,980</span>
+                <span class="px-2 py-0.5 bg-gold-500 text-botanical-900 rounded text-xs font-bold">50%OFF</span>
+              </div>
+              <div class="flex items-baseline justify-center">
+                <span class="text-sm text-gold-400">¥</span>
+                <span class="font-display text-5xl font-bold text-gold-400">2,490</span>
+                <span class="text-sm text-botanical-300 ml-1">(税込)</span>
+              </div>
+              <p class="text-xs text-botanical-400 mt-2">※2回目以降も20%OFF</p>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-grow">
+              <li class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                シャンプー 400ml × 1本
+              </li>
+              <li class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                送料無料
+              </li>
+              <li class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                30日間全額返金保証
+              </li>
+              <li class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                いつでも解約OK
+              </li>
+              <li class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                ヘアケアガイドブック付き
+              </li>
+            </ul>
+
+            <a href="#" class="btn-primary block w-full text-center py-4 bg-gradient-to-r from-gold-400 to-gold-500 text-botanical-900 rounded-full font-bold text-lg hover:from-gold-500 hover:to-gold-600 animate-pulse-glow">
+              定期コースで申し込む
+            </a>
+          </div>
+        </div>
+
+        <!-- Set purchase -->
+        <div class="reveal card-hover" style="animation-delay: 0.3s;">
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-botanical-100 h-full flex flex-col">
+            <div class="text-center mb-6">
+              <h3 class="font-display text-xl font-semibold text-botanical-900 mb-2">シャンプー＆トリートメントセット</h3>
+              <p class="text-sm text-botanical-500">本格ケア</p>
+            </div>
+
+            <div class="text-center mb-6">
+              <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="text-sm text-botanical-400 line-through">¥9,960</span>
+                <span class="px-2 py-0.5 bg-gold-100 text-gold-700 rounded text-xs font-medium">30%OFF</span>
+              </div>
+              <div class="flex items-baseline justify-center">
+                <span class="text-sm text-botanical-600">¥</span>
+                <span class="font-display text-5xl font-bold text-botanical-900">6,980</span>
+                <span class="text-sm text-botanical-600 ml-1">(税込)</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-grow">
+              <li class="flex items-center gap-3 text-sm text-botanical-700">
+                <svg class="w-5 h-5 text-botanical-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                シャンプー 400ml × 1本
+              </li>
+              <li class="flex items-center gap-3 text-sm text-botanical-700">
+                <svg class="w-5 h-5 text-botanical-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                トリートメント 400ml × 1本
+              </li>
+              <li class="flex items-center gap-3 text-sm text-botanical-700">
+                <svg class="w-5 h-5 text-botanical-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                送料無料
+              </li>
+            </ul>
+
+            <a href="#" class="block w-full text-center py-4 border-2 border-botanical-900 text-botanical-900 rounded-full font-medium hover:bg-botanical-900 hover:text-cream transition-colors">
+              セットで購入する
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to use -->
+      <div class="reveal max-w-4xl mx-auto mb-16">
+        <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-lg border border-botanical-100">
+          <h3 class="font-display text-2xl font-semibold text-center mb-8 text-botanical-900">
+            ご使用方法
+          </h3>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-botanical-100 flex items-center justify-center">
+                <span class="font-display text-2xl font-bold text-botanical-700">1</span>
+              </div>
+              <h4 class="font-medium text-botanical-900 mb-2">予洗い</h4>
+              <p class="text-sm text-botanical-600">ぬるま湯で髪と頭皮をしっかり濡らします</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-botanical-100 flex items-center justify-center">
+                <span class="font-display text-2xl font-bold text-botanical-700">2</span>
+              </div>
+              <h4 class="font-medium text-botanical-900 mb-2">泡立て・マッサージ</h4>
+              <p class="text-sm text-botanical-600">適量を手に取り、頭皮を優しくマッサージ</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-botanical-100 flex items-center justify-center">
+                <span class="font-display text-2xl font-bold text-botanical-700">3</span>
+              </div>
+              <h4 class="font-medium text-botanical-900 mb-2">すすぎ</h4>
+              <p class="text-sm text-botanical-600">しっかりすすいで完了。1日1回でOK！</p>
+            </div>
+          </div>
+          <p class="text-center text-botanical-500 text-sm mt-8">
+            ※普段のシャンプーを置き換えるだけ。特別な手順は必要ありません。
+          </p>
+        </div>
+      </div>
+
+      <!-- Final CTA -->
+      <div class="reveal text-center">
+        <div class="inline-block bg-gradient-to-r from-gold-100 via-gold-50 to-gold-100 rounded-3xl p-8 lg:p-12 border border-gold-200">
+          <p class="font-display text-2xl lg:text-3xl font-semibold text-botanical-900 mb-4">
+            ✨ 今だけ初回限定50%OFFキャンペーン中 ✨
+          </p>
+          <p class="text-botanical-600 mb-8">
+            このページからのお申し込みで、<br class="sm:hidden">
+            特別価格でお試しいただけます。
+          </p>
+          <a href="#" class="btn-primary inline-flex items-center justify-center px-12 py-5 bg-botanical-900 text-cream rounded-full font-bold text-xl hover:bg-botanical-800 animate-pulse-glow">
+            <span>今すぐ申し込む</span>
+            <svg class="w-6 h-6 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <p class="text-xs text-botanical-500 mt-6">
+            ※キャンペーンは予告なく終了する場合がございます
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-botanical-900 text-cream py-16">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12">
+        <p class="font-display text-3xl font-semibold mb-2">BOTANICA</p>
+        <p class="font-display text-lg italic text-gold-400">LUXE</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-8 mb-12 text-sm text-botanical-300">
+        <a href="#" class="hover:text-gold-400 transition-colors">会社概要</a>
+        <a href="#" class="hover:text-gold-400 transition-colors">特定商取引法に基づく表記</a>
+        <a href="#" class="hover:text-gold-400 transition-colors">プライバシーポリシー</a>
+        <a href="#" class="hover:text-gold-400 transition-colors">よくあるご質問</a>
+        <a href="#" class="hover:text-gold-400 transition-colors">お問い合わせ</a>
+      </div>
+
+      <div class="text-center text-xs text-botanical-500">
+        <p>&copy; 2024 BOTANICA LUXE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scroll reveal script -->
+  <script>
+    // Intersection Observer for scroll reveal animations
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

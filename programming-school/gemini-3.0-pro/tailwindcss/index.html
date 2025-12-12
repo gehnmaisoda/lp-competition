@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeNext - 未経験から最短3ヶ月でWebエンジニアへ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Primary Blue
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b', // CTA Orange
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* FAQのアコーディオンアニメーション用 */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <header class="bg-white shadow-sm fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="font-bold text-2xl text-brand-900 tracking-tighter">CodeNext</div>
+            <a href="#form-section" class="hidden md:block bg-accent-500 hover:bg-accent-600 text-white font-bold py-2 px-6 rounded-full transition duration-300 shadow-md">
+                無料体験レッスン
+            </a>
+        </div>
+    </header>
+
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-brand-900 to-brand-600 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+
+                <div class="lg:w-3/5 text-white text-center lg:text-left">
+                    <div class="inline-block bg-accent-500 text-white text-xs md:text-sm font-bold px-3 py-1 rounded-full mb-4 shadow-lg">
+                        仕事と両立できるオンライン完結型スクール
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                        未経験から<span class="text-accent-400">最短3ヶ月</span>で<br>
+                        Webエンジニアへ
+                    </h1>
+                    <p class="text-lg md:text-xl text-brand-100 mb-8 leading-relaxed">
+                        実践的なカリキュラムと現役エンジニアの徹底サポート。<br>
+                        「なんとなく」の学習を卒業して、本気でキャリアを変えませんか？
+                    </p>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-4 py-2 flex items-center gap-3">
+                            <span class="text-3xl font-bold text-accent-400">98<span class="text-lg">%</span></span>
+                            <span class="text-sm font-medium leading-tight">転職<br>成功率</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-4 py-2 flex items-center gap-3">
+                            <span class="text-3xl font-bold text-accent-400">1万<span class="text-lg">名</span></span>
+                            <span class="text-sm font-medium leading-tight">受講者<br>突破</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-4 py-2 flex items-center gap-3">
+                            <span class="text-3xl font-bold text-accent-400">No.1</span>
+                            <span class="text-sm font-medium leading-tight">受講生<br>満足度</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/5 w-full bg-white rounded-2xl shadow-2xl p-6 md:p-8" id="form-section">
+                    <h3 class="text-xl md:text-2xl font-bold text-center text-gray-800 mb-2">無料カウンセリング予約</h3>
+                    <p class="text-sm text-center text-gray-500 mb-6">まずはあなたのキャリア相談から。<br>無理な勧誘は一切ありません。</p>
+
+                    <form action="#" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">お名前</label>
+                            <input type="text" placeholder="例：田中 太郎" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">メールアドレス</label>
+                            <input type="email" placeholder="example@codenext.jp" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">現在の職業</label>
+                            <select class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition">
+                                <option>選択してください</option>
+                                <option>会社員（IT以外）</option>
+                                <option>学生</option>
+                                <option>フリーター</option>
+                                <option>その他</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold text-lg py-4 rounded-lg shadow-lg transform transition hover:-translate-y-1">
+                            無料で相談する
+                        </button>
+                    </form>
+                    <p class="text-xs text-gray-400 text-center mt-4">※ 入力は1分で完了します</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">エンジニアを目指す際、<br class="md:hidden">こんな<span class="text-brand-600">お悩み</span>ありませんか？</h2>
+                <div class="w-16 h-1 bg-brand-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-xl shadow-md text-center border-t-4 border-gray-300 hover:border-brand-500 transition duration-300">
+                    <div class="text-5xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold mb-3">独学で挫折してしまった</h3>
+                    <p class="text-gray-600">教材が難しすぎる、エラーが解決できない...。一人での学習は孤独との戦いです。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center border-t-4 border-gray-300 hover:border-brand-500 transition duration-300">
+                    <div class="text-5xl mb-4">⏰</div>
+                    <h3 class="text-xl font-bold mb-3">仕事が忙しく時間がない</h3>
+                    <p class="text-gray-600">残業続きでまとまった時間が取れない。隙間時間で本当にスキルがつくのか不安。</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center border-t-4 border-gray-300 hover:border-brand-500 transition duration-300">
+                    <div class="text-5xl mb-4">🗺️</div>
+                    <h3 class="text-xl font-bold mb-3">何から学ぶべきか不明</h3>
+                    <p class="text-gray-600">情報は多いけれど、自分に必要なスキルセットやロードマップが見えない。</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="inline-block relative">
+                    <div class="bg-brand-900 text-white py-4 px-12 rounded-full font-bold text-xl relative z-10">
+                        その悩み、CodeNextならすべて解決できます
+                    </div>
+                    <div class="w-0 h-0 border-l-[20px] border-l-transparent border-r-[20px] border-r-transparent border-t-[20px] border-t-brand-900 mx-auto mt-[-5px]"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+
+            <div class="mb-20">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">選ばれる<span class="text-brand-600">3つの理由</span></h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="flex flex-col items-center text-center p-6">
+                        <div class="w-20 h-20 bg-brand-100 rounded-full flex items-center justify-center text-brand-600 text-3xl mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">マンツーマンメンタリング</h3>
+                        <p class="text-gray-600">現役エンジニアが専属でサポート。週1回の面談で進捗管理とモチベーション維持を徹底支援。</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-6">
+                        <div class="w-20 h-20 bg-brand-100 rounded-full flex items-center justify-center text-brand-600 text-3xl mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.159 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">質問し放題コミュニティ</h3>
+                        <p class="text-gray-600">学習中の不明点はチャットで即座に質問可能。回答までの平均時間は15分以内で挫折を防ぎます。</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-6">
+                        <div class="w-20 h-20 bg-brand-100 rounded-full flex items-center justify-center text-brand-600 text-3xl mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">実案件レベルのカリキュラム</h3>
+                        <p class="text-gray-600">基礎だけでなく、Gitを使ったチーム開発や、現場で使われるモダンな技術スタックを習得。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-8 md:p-12">
+                <h3 class="text-2xl font-bold text-center mb-10">3ヶ月の学習ロードマップ</h3>
+
+                <div class="flex flex-col md:flex-row justify-between gap-6 relative">
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-300 -z-10 transform -translate-y-1/2"></div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md md:w-1/3 border-2 border-brand-100 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-600 text-white px-4 py-1 rounded-full text-sm font-bold">1ヶ月目</div>
+                        <h4 class="font-bold text-lg mb-2 text-center mt-2">基礎文法・マークアップ</h4>
+                        <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                            <li>HTML5 / CSS3</li>
+                            <li>JavaScript基礎</li>
+                            <li>レスポンシブデザイン</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md md:w-1/3 border-2 border-brand-100 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-600 text-white px-4 py-1 rounded-full text-sm font-bold">2ヶ月目</div>
+                        <h4 class="font-bold text-lg mb-2 text-center mt-2">Webアプリ開発</h4>
+                        <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                            <li>React / Next.js</li>
+                            <li>API連携</li>
+                            <li>データベース基礎</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md md:w-1/3 border-2 border-brand-100 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-600 text-white px-4 py-1 rounded-full text-sm font-bold">3ヶ月目</div>
+                        <h4 class="font-bold text-lg mb-2 text-center mt-2">ポートフォリオ制作</h4>
+                        <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                            <li>オリジナルアプリ開発</li>
+                            <li>AWSへのデプロイ</li>
+                            <li>職務経歴書・面接対策</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-blue-50 border border-blue-100 p-4 rounded-lg flex items-start gap-3">
+                    <span class="text-2xl">💡</span>
+                    <div>
+                        <h5 class="font-bold text-brand-900">働きながらでも無理なく継続</h5>
+                        <p class="text-sm text-gray-700">平日夜間・土日祝日も質問対応OK。1日1〜2時間の学習時間で完走できる設計です。</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-brand-900 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">人生を変えた<br>受講生たちのストーリー</h2>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white text-gray-800 rounded-xl p-6 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-accent-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">年収150万UP</div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User" class="w-16 h-16 rounded-full object-cover border-2 border-brand-500">
+                        <div>
+                            <p class="font-bold text-lg">K.Sさん（26歳）</p>
+                            <p class="text-sm text-gray-500">元 飲食店店長</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-gray-100 rounded-lg p-4 mb-4">
+                        <div class="text-center w-5/12">
+                            <p class="text-xs text-gray-500 mb-1">Before</p>
+                            <p class="font-bold text-sm">接客業<br>PCスキルなし</p>
+                        </div>
+                        <div class="text-brand-500 text-2xl font-bold">➡</div>
+                        <div class="text-center w-5/12">
+                            <p class="text-xs text-gray-500 mb-1">After</p>
+                            <p class="font-bold text-sm text-brand-600">自社開発企業<br>フロントエンド</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        「パソコンの電源を入れるところからのスタートでしたが、メンターさんが根気強く教えてくれました。今では毎日コードを書くのが楽しいです。」
+                    </p>
+                </div>
+
+                <div class="bg-white text-gray-800 rounded-xl p-6 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-accent-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">リモートワーク実現</div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://i.pravatar.cc/150?img=32" alt="User" class="w-16 h-16 rounded-full object-cover border-2 border-brand-500">
+                        <div>
+                            <p class="font-bold text-lg">M.Tさん（31歳）</p>
+                            <p class="text-sm text-gray-500">元 事務職</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-gray-100 rounded-lg p-4 mb-4">
+                        <div class="text-center w-5/12">
+                            <p class="text-xs text-gray-500 mb-1">Before</p>
+                            <p class="font-bold text-sm">事務・経理<br>年収300万円</p>
+                        </div>
+                        <div class="text-brand-500 text-2xl font-bold">➡</div>
+                        <div class="text-center w-5/12">
+                            <p class="text-xs text-gray-500 mb-1">After</p>
+                            <p class="font-bold text-sm text-brand-600">Web制作会社<br>年収420万円</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        「将来に不安を感じて受講。ポートフォリオ制作では実務さながらのレビューをもらい、自信を持って面接に臨めました。」
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center border-t border-brand-700 pt-12">
+                <div>
+                    <div class="text-accent-400 font-black text-4xl mb-2">98<span class="text-xl">%</span></div>
+                    <div class="text-brand-200 text-sm">転職成功率</div>
+                </div>
+                <div>
+                    <div class="text-accent-400 font-black text-4xl mb-2">50<span class="text-xl">名+</span></div>
+                    <div class="text-brand-200 text-sm">現役講師数</div>
+                </div>
+                <div>
+                    <div class="text-accent-400 font-black text-4xl mb-2">300<span class="text-xl">社</span></div>
+                    <div class="text-brand-200 text-sm">提携企業数</div>
+                </div>
+                <div>
+                    <div class="text-accent-400 font-black text-4xl mb-2">4.8</div>
+                    <div class="text-brand-200 text-sm">受講者評価(5段階)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">よくあるご質問</h2>
+
+            <div class="space-y-4 mb-16">
+                <details class="group bg-white rounded-lg shadow-sm">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer p-6">
+                        <span>本当に未経験でも大丈夫ですか？</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 px-6 pb-6 pt-0 leading-relaxed">
+                        はい、大丈夫です。受講生の90%以上が完全未経験からスタートしています。パソコンの基本操作から丁寧にサポートいたしますのでご安心ください。
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-lg shadow-sm">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer p-6">
+                        <span>仕事と両立できますか？</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 px-6 pb-6 pt-0 leading-relaxed">
+                        可能です。オンライン完結型で、教材は24時間いつでも閲覧可能です。働きながら平日夜や週末に学習時間を確保し、転職に成功された方が多数いらっしゃいます。
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-lg shadow-sm">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer p-6">
+                        <span>分割払いはできますか？</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 px-6 pb-6 pt-0 leading-relaxed">
+                        はい、最大24回までの分割払いに対応しております。月々のお支払いを抑えて学習をスタートすることが可能です。詳細は無料カウンセリングにてご案内いたします。
+                    </div>
+                </details>
+            </div>
+
+            <div class="bg-gradient-to-r from-brand-600 to-brand-800 rounded-2xl p-8 md:p-12 text-center text-white shadow-2xl">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">まずは「適性」を知ることから始めませんか？</h2>
+                <p class="mb-8 text-brand-100">
+                    「自分に向いているか分からない」という方も大歓迎です。<br>
+                    プロのカウンセラーがあなたのキャリアプランを一緒に考えます。
+                </p>
+
+                <a href="#form-section" class="inline-block w-full md:w-auto bg-accent-500 hover:bg-accent-600 text-white font-bold text-xl py-4 px-12 rounded-full shadow-lg transform transition hover:-translate-y-1 hover:shadow-xl">
+                    無料カウンセリングを予約する
+                </a>
+                <p class="mt-4 text-sm opacity-80">※ 無理な勧誘はいたしません</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="font-bold text-2xl text-white mb-6 tracking-tighter">CodeNext</div>
+            <div class="flex justify-center gap-6 mb-8 text-sm">
+                <a href="#" class="hover:text-white transition">運営会社</a>
+                <a href="#" class="hover:text-white transition">利用規約</a>
+                <a href="#" class="hover:text-white transition">プライバシーポリシー</a>
+                <a href="#" class="hover:text-white transition">特定商取引法に基づく表記</a>
+            </div>
+            <p class="text-xs">&copy; 2024 CodeNext All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

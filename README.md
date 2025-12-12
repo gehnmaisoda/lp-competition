@@ -1,3 +1,8 @@
+programming-school/opus-4.5-with-skills/rawcss/skills/frontend-design/SKILL.md
+
+全SKILL.mdファイルの配置場所を間違えていました！
+skillsは.claudeディレクトリは以下に作成する必要がありました。全てのSKILL.mdファイルを修正してください。
+
 # LPのコンペ
 
 ## お題①: プログラミングスクールのLP

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft Academy | 未経験から最短3ヶ月でWebエンジニアへ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              black: '#0D0D0D',
+              dark: '#1A1A1A',
+              darker: '#141414',
+              green: '#00FF88',
+              cyan: '#00D4FF',
+              purple: '#A855F7',
+              yellow: '#FACC15',
+              gray: '#B0B0B0',
+              muted: '#666666'
+            }
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            noto: ['Noto Sans JP', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          animation: {
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'scanline': 'scanline 8s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'typing': 'typing 3.5s steps(40, end), blink-caret .75s step-end infinite',
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+            'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
+            'slide-in-right': 'slideInRight 0.6s ease-out forwards',
+            'counter': 'counter 2s ease-out forwards',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(0, 255, 136, 0.3)' },
+              '100%': { boxShadow: '0 0 40px rgba(0, 255, 136, 0.6), 0 0 60px rgba(0, 212, 255, 0.3)' }
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(100vh)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' }
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            slideInLeft: {
+              '0%': { opacity: '0', transform: 'translateX(-50px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' }
+            },
+            slideInRight: {
+              '0%': { opacity: '0', transform: 'translateX(50px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* カスタムスタイル */
+    body {
+      background-color: #0D0D0D;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* グリッド背景 */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* スキャンライン効果 */
+    .scanline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to bottom,
+        transparent,
+        rgba(0, 255, 136, 0.1),
+        transparent);
+      animation: scanline 8s linear infinite;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ターミナルウィンドウ */
+    .terminal-window {
+      background: #1A1A1A;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      background: linear-gradient(to right, #1A1A1A, #222);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    /* グロー効果ボタン */
+    .glow-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .glow-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .glow-btn:hover::before {
+      left: 100%;
+    }
+
+    .glow-btn:hover {
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* テキストグロー */
+    .text-glow {
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.3);
+    }
+
+    .text-glow-cyan {
+      text-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.3);
+    }
+
+    /* グラデーションテキスト */
+    .gradient-text {
+      background: linear-gradient(135deg, #00FF88, #00D4FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* カード ホバー効果 */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(0, 255, 136, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 255, 136, 0.1);
+    }
+
+    /* ノイズテクスチャ */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 1000;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* タイムライン */
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #00FF88, #00D4FF, #A855F7);
+    }
+
+    @media (max-width: 768px) {
+      .timeline-line {
+        left: 20px;
+      }
+    }
+
+    /* プログレスバー */
+    .progress-bar {
+      background: linear-gradient(90deg, #00FF88, #00D4FF);
+      height: 4px;
+      border-radius: 2px;
+      transition: width 1s ease-out;
+    }
+
+    /* 点滅カーソル */
+    .cursor-blink::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+      color: #00FF88;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* FAQ アコーディオン */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* スクロールトリガーアニメーション */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 数字カウントアップ */
+    .count-up {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0D0D0D;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #00FF88, #00D4FF);
+      border-radius: 4px;
+    }
+
+    /* フォーム入力スタイル */
+    input:focus, select:focus {
+      outline: none;
+      border-color: #00FF88;
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
+    }
+
+    /* 装飾的な要素 */
+    .decoration-bracket::before {
+      content: '{ ';
+      color: #00FF88;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .decoration-bracket::after {
+      content: ' }';
+      color: #00FF88;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 斜めストライプ背景 */
+    .stripe-bg {
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(0, 255, 136, 0.03) 10px,
+        rgba(0, 255, 136, 0.03) 20px
+      );
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+  <!-- ノイズオーバーレイ -->
+  <div class="noise-overlay"></div>
+
+  <!-- ナビゲーション -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-cyber-black/90 backdrop-blur-md border-b border-cyber-green/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#" class="flex items-center gap-2">
+          <span class="font-orbitron font-bold text-xl text-cyber-green">&lt;/&gt;</span>
+          <span class="font-orbitron font-bold text-lg">CodeCraft</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" class="text-sm text-cyber-gray hover:text-cyber-green transition-colors font-mono">特徴</a>
+          <a href="#curriculum" class="text-sm text-cyber-gray hover:text-cyber-green transition-colors font-mono">カリキュラム</a>
+          <a href="#testimonials" class="text-sm text-cyber-gray hover:text-cyber-green transition-colors font-mono">受講生の声</a>
+          <a href="#faq" class="text-sm text-cyber-gray hover:text-cyber-green transition-colors font-mono">FAQ</a>
+        </div>
+        <a href="#cta" class="glow-btn bg-cyber-green text-cyber-black font-bold px-4 py-2 rounded font-mono text-sm hover:bg-cyber-cyan">
+          無料相談
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- セクション1: ヒーロー -->
+  <section id="hero" class="relative min-h-screen flex items-center grid-bg scanline pt-16">
+    <!-- 装飾的背景要素 -->
+    <div class="absolute top-20 left-10 w-64 h-64 bg-cyber-green/10 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyber-cyan/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+    <!-- 浮遊するコード要素 -->
+    <div class="absolute top-32 right-20 font-mono text-cyber-green/30 text-sm hidden lg:block animate-float">
+      const career = new Engineer();
+    </div>
+    <div class="absolute bottom-40 left-20 font-mono text-cyber-cyan/30 text-sm hidden lg:block animate-float" style="animation-delay: 3s;">
+      await skills.upgrade();
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- 左側：テキストコンテンツ -->
+        <div class="space-y-8">
+          <!-- タグライン -->
+          <div class="inline-flex items-center gap-2 bg-cyber-dark/80 border border-cyber-green/30 px-4 py-2 rounded-full">
+            <span class="w-2 h-2 bg-cyber-green rounded-full animate-pulse"></span>
+            <span class="font-mono text-sm text-cyber-green">2024年 受講者数No.1</span>
+          </div>
+
+          <!-- メインコピー -->
+          <h1 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl leading-tight">
+            <span class="text-white">未経験から</span>
+            <span class="block gradient-text text-glow">最短3ヶ月で</span>
+            <span class="text-white">Webエンジニアへ</span>
+          </h1>
+
+          <!-- サブコピー -->
+          <p class="text-xl text-cyber-gray leading-relaxed max-w-lg">
+            仕事と両立できる<span class="text-cyber-cyan font-bold">オンライン完結型</span>スクール。
+            <br>あなたのキャリアを、コードで書き換える。
+          </p>
+
+          <!-- 実績バッジ -->
+          <div class="flex flex-wrap gap-4">
+            <div class="bg-cyber-dark border border-cyber-green/30 px-4 py-3 rounded-lg">
+              <div class="font-orbitron font-bold text-2xl text-cyber-green count-up" data-target="12000">0</div>
+              <div class="text-xs text-cyber-muted font-mono">受講者数</div>
+            </div>
+            <div class="bg-cyber-dark border border-cyber-cyan/30 px-4 py-3 rounded-lg">
+              <div class="font-orbitron font-bold text-2xl text-cyber-cyan count-up" data-target="98">0</div>
+              <div class="text-xs text-cyber-muted font-mono">転職成功率%</div>
+            </div>
+            <div class="bg-cyber-dark border border-cyber-purple/30 px-4 py-3 rounded-lg">
+              <div class="font-orbitron font-bold text-2xl text-cyber-purple count-up" data-target="150">0</div>
+              <div class="text-xs text-cyber-muted font-mono">平均年収UP万円</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：フォーム（ターミナルスタイル） -->
+        <div class="terminal-window animate-glow">
+          <div class="terminal-header">
+            <div class="terminal-dot bg-red-500"></div>
+            <div class="terminal-dot bg-yellow-500"></div>
+            <div class="terminal-dot bg-green-500"></div>
+            <span class="font-mono text-sm text-cyber-gray ml-2">register.sh</span>
+          </div>
+          <div class="p-6 space-y-6">
+            <div class="font-mono text-sm">
+              <span class="text-cyber-green">$</span>
+              <span class="text-cyber-gray ml-2">無料体験レッスンに登録</span>
+              <span class="cursor-blink"></span>
+            </div>
+
+            <form class="space-y-4">
+              <div>
+                <label class="block font-mono text-xs text-cyber-muted mb-2">// お名前</label>
+                <input type="text" placeholder="山田 太郎" class="w-full bg-cyber-black border border-cyber-green/30 rounded px-4 py-3 text-white font-mono placeholder:text-cyber-muted/50 transition-all">
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-cyber-muted mb-2">// メールアドレス</label>
+                <input type="email" placeholder="example@email.com" class="w-full bg-cyber-black border border-cyber-green/30 rounded px-4 py-3 text-white font-mono placeholder:text-cyber-muted/50 transition-all">
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-cyber-muted mb-2">// 電話番号</label>
+                <input type="tel" placeholder="090-0000-0000" class="w-full bg-cyber-black border border-cyber-green/30 rounded px-4 py-3 text-white font-mono placeholder:text-cyber-muted/50 transition-all">
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-cyber-muted mb-2">// ご希望のプラン</label>
+                <select class="w-full bg-cyber-black border border-cyber-green/30 rounded px-4 py-3 text-white font-mono transition-all">
+                  <option value="">選択してください</option>
+                  <option value="trial">無料体験レッスン</option>
+                  <option value="counseling">無料カウンセリング</option>
+                  <option value="document">資料請求</option>
+                </select>
+              </div>
+              <button type="submit" class="glow-btn w-full bg-cyber-green text-cyber-black font-bold py-4 rounded font-mono text-lg hover:bg-cyber-cyan transition-all">
+                &gt; EXECUTE_REGISTRATION
+              </button>
+            </form>
+
+            <p class="text-xs text-cyber-muted text-center font-mono">
+              /* 30秒で完了・しつこい勧誘なし */
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- スクロールインジケーター -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="font-mono text-xs text-cyber-muted">SCROLL</span>
+      <svg class="w-6 h-6 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- セクション2: 悩み・課題 -->
+  <section id="problems" class="py-24 relative stripe-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- セクションヘッダー -->
+      <div class="text-center mb-16 scroll-reveal">
+        <div class="font-mono text-cyber-cyan text-sm mb-4">// COMMON_PROBLEMS</div>
+        <h2 class="font-orbitron font-bold text-3xl sm:text-4xl mb-4">
+          こんな<span class="text-cyber-green">悩み</span>、抱えていませんか？
+        </h2>
+        <p class="text-cyber-gray max-w-2xl mx-auto">
+          プログラミング学習で挫折してしまう人には、共通のパターンがあります
+        </p>
+      </div>
+
+      <!-- 悩みカード -->
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        <!-- 悩み1 -->
+        <div class="scroll-reveal bg-cyber-dark border border-red-500/30 rounded-lg p-6 card-hover" style="transition-delay: 0.1s;">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-2">独学で挫折してしまった</h3>
+              <p class="text-sm text-cyber-gray">エラーが解決できず、質問できる人もいない。何度も挫折を繰り返している...</p>
+            </div>
+          </div>
+          <div class="mt-4 font-mono text-xs text-red-500/70">
+            Error: self_learning_failed
+          </div>
+        </div>
+
+        <!-- 悩み2 -->
+        <div class="scroll-reveal bg-cyber-dark border border-orange-500/30 rounded-lg p-6 card-hover" style="transition-delay: 0.2s;">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-2">仕事が忙しく時間がない</h3>
+              <p class="text-sm text-cyber-gray">平日は残業、休日は疲れて勉強どころではない。スクールに通う時間もない...</p>
+            </div>
+          </div>
+          <div class="mt-4 font-mono text-xs text-orange-500/70">
+            Error: time_allocation_failed
+          </div>
+        </div>
+
+        <!-- 悩み3 -->
+        <div class="scroll-reveal bg-cyber-dark border border-yellow-500/30 rounded-lg p-6 card-hover" style="transition-delay: 0.3s;">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-2">何から学べばいいか分からない</h3>
+              <p class="text-sm text-cyber-gray">情報が多すぎて迷子に。HTML？Python？何を学べばエンジニアになれるの？</p>
+            </div>
+          </div>
+          <div class="mt-4 font-mono text-xs text-yellow-500/70">
+            Error: roadmap_undefined
+          </div>
+        </div>
+      </div>
+
+      <!-- 解決策への橋渡し -->
+      <div class="scroll-reveal relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyber-green/10 to-transparent"></div>
+        <div class="relative bg-cyber-dark/80 border border-cyber-green/30 rounded-2xl p-8 md:p-12">
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="w-20 h-20 bg-cyber-green/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-10 h-10 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="flex-1 text-center md:text-left">
+              <h3 class="font-orbitron font-bold text-2xl mb-3">
+                <span class="text-cyber-green">CodeCraft</span>なら、すべて解決。
+              </h3>
+              <p class="text-cyber-gray">
+                専属メンターのサポート、いつでも質問できる環境、そして明確なロードマップ。<br>
+                あなたの「なりたい」を、確実に実現する仕組みがここにあります。
+              </p>
+            </div>
+            <div class="font-mono text-cyber-green text-sm whitespace-nowrap">
+              ✓ All errors fixed
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- セクション3: 特徴・カリキュラム -->
+  <section id="features" class="py-24 relative">
+    <!-- 背景装飾 -->
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyber-green to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- セクションヘッダー -->
+      <div class="text-center mb-16 scroll-reveal">
+        <div class="font-mono text-cyber-cyan text-sm mb-4">// FEATURES</div>
+        <h2 class="font-orbitron font-bold text-3xl sm:text-4xl mb-4">
+          選ばれる<span class="gradient-text">4つの理由</span>
+        </h2>
+      </div>
+
+      <!-- 特徴グリッド -->
+      <div class="grid md:grid-cols-2 gap-6 mb-24">
+        <!-- 特徴1 -->
+        <div class="scroll-reveal terminal-window card-hover">
+          <div class="terminal-header">
+            <div class="terminal-dot bg-red-500"></div>
+            <div class="terminal-dot bg-yellow-500"></div>
+            <div class="terminal-dot bg-green-500"></div>
+            <span class="font-mono text-sm text-cyber-gray ml-2">feature_01.tsx</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 bg-gradient-to-br from-cyber-green to-cyber-cyan rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-8 h-8 text-cyber-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-orbitron font-bold text-xl mb-2 text-cyber-green">マンツーマンメンタリング</h3>
+                <p class="text-cyber-gray text-sm leading-relaxed">
+                  現役エンジニアがあなた専属のメンターに。週2回のビデオ面談で、学習の進捗確認からキャリア相談まで、二人三脚でゴールを目指します。
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 font-mono text-xs text-cyber-muted">
+              <span class="text-cyber-purple">const</span> mentor = <span class="text-cyber-yellow">await</span> <span class="text-cyber-cyan">assignDedicated</span>(you);
+            </div>
+          </div>
+        </div>
+
+        <!-- 特徴2 -->
+        <div class="scroll-reveal terminal-window card-hover" style="transition-delay: 0.1s;">
+          <div class="terminal-header">
+            <div class="terminal-dot bg-red-500"></div>
+            <div class="terminal-dot bg-yellow-500"></div>
+            <div class="terminal-dot bg-green-500"></div>
+            <span class="font-mono text-sm text-cyber-gray ml-2">feature_02.tsx</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 bg-gradient-to-br from-cyber-cyan to-cyber-purple rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-8 h-8 text-cyber-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-orbitron font-bold text-xl mb-2 text-cyber-cyan">質問し放題コミュニティ</h3>
+                <p class="text-cyber-gray text-sm leading-relaxed">
+                  24時間いつでもSlackで質問OK。講師陣が平均30分以内に回答。同期の仲間と切磋琢磨できる環境で、モチベーションも維持できます。
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 font-mono text-xs text-cyber-muted">
+              <span class="text-cyber-purple">while</span>(question) <span class="text-cyber-cyan">community</span>.<span class="text-cyber-yellow">respond</span>();
+            </div>
+          </div>
+        </div>
+
+        <!-- 特徴3 -->
+        <div class="scroll-reveal terminal-window card-hover" style="transition-delay: 0.2s;">
+          <div class="terminal-header">
+            <div class="terminal-dot bg-red-500"></div>
+            <div class="terminal-dot bg-yellow-500"></div>
+            <div class="terminal-dot bg-green-500"></div>
+            <span class="font-mono text-sm text-cyber-gray ml-2">feature_03.tsx</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 bg-gradient-to-br from-cyber-purple to-cyber-green rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-8 h-8 text-cyber-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-orbitron font-bold text-xl mb-2 text-cyber-purple">実案件レベルのカリキュラム</h3>
+                <p class="text-cyber-gray text-sm leading-relaxed">
+                  教科書的な知識だけでなく、実際の開発現場で使われる技術スタックを習得。チーム開発演習で、即戦力として活躍できるスキルを身につけます。
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 font-mono text-xs text-cyber-muted">
+              <span class="text-cyber-purple">export</span> <span class="text-cyber-cyan">skills</span> = [<span class="text-cyber-yellow">'React'</span>, <span class="text-cyber-yellow">'Node.js'</span>, <span class="text-cyber-yellow">'AWS'</span>];
+            </div>
+          </div>
+        </div>
+
+        <!-- 特徴4 -->
+        <div class="scroll-reveal terminal-window card-hover" style="transition-delay: 0.3s;">
+          <div class="terminal-header">
+            <div class="terminal-dot bg-red-500"></div>
+            <div class="terminal-dot bg-yellow-500"></div>
+            <div class="terminal-dot bg-green-500"></div>
+            <span class="font-mono text-sm text-cyber-gray ml-2">feature_04.tsx</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start gap-4">
+              <div class="w-16 h-16 bg-gradient-to-br from-cyber-yellow to-cyber-green rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-8 h-8 text-cyber-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-orbitron font-bold text-xl mb-2 text-cyber-yellow">転職サポート完全無料</h3>
+                <p class="text-cyber-gray text-sm leading-relaxed">
+                  履歴書・職務経歴書の添削から面接対策まで。提携企業300社以上への推薦制度あり。内定が出るまで、無期限でサポートを継続します。
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 font-mono text-xs text-cyber-muted">
+              <span class="text-cyber-purple">if</span>(!hired) <span class="text-cyber-cyan">support</span>.<span class="text-cyber-yellow">continue</span>();
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- カリキュラムセクション -->
+      <div id="curriculum" class="scroll-reveal">
+        <div class="text-center mb-12">
+          <div class="font-mono text-cyber-cyan text-sm mb-4">// CURRICULUM</div>
+          <h2 class="font-orbitron font-bold text-3xl sm:text-4xl mb-4">
+            <span class="gradient-text">3ヶ月</span>のロードマップ
+          </h2>
+          <p class="text-cyber-gray">基礎から実践まで、段階的にスキルアップ</p>
+        </div>
+
+        <!-- タイムライン -->
+        <div class="relative">
+          <div class="timeline-line hidden md:block"></div>
+
+          <div class="space-y-12 md:space-y-0">
+            <!-- Month 1 -->
+            <div class="scroll-reveal relative md:grid md:grid-cols-2 md:gap-8 md:items-center">
+              <div class="md:text-right md:pr-12">
+                <div class="inline-block bg-cyber-green text-cyber-black font-mono font-bold px-4 py-2 rounded-full text-sm mb-4">
+                  MONTH 01
+                </div>
+                <h3 class="font-orbitron font-bold text-2xl mb-3">基礎文法マスター</h3>
+                <p class="text-cyber-gray">HTML/CSS/JavaScriptの基礎を徹底習得。プログラミング的思考を身につけ、簡単なWebページを作成できるレベルに。</p>
+              </div>
+              <div class="hidden md:flex items-center justify-center">
+                <div class="w-4 h-4 bg-cyber-green rounded-full relative z-10 shadow-lg shadow-cyber-green/50"></div>
+              </div>
+              <div class="mt-4 md:mt-0 md:pl-12">
+                <div class="bg-cyber-dark border border-cyber-green/30 rounded-lg p-4 font-mono text-sm">
+                  <div class="text-cyber-muted mb-2">// 習得スキル</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded text-xs">HTML5</span>
+                    <span class="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded text-xs">CSS3</span>
+                    <span class="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded text-xs">JavaScript</span>
+                    <span class="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded text-xs">Git</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="scroll-reveal relative md:grid md:grid-cols-2 md:gap-8 md:items-center md:pt-24" style="transition-delay: 0.2s;">
+              <div class="md:order-2 md:text-left md:pl-12">
+                <div class="inline-block bg-cyber-cyan text-cyber-black font-mono font-bold px-4 py-2 rounded-full text-sm mb-4">
+                  MONTH 02
+                </div>
+                <h3 class="font-orbitron font-bold text-2xl mb-3">Webアプリ開発</h3>
+                <p class="text-cyber-gray">React/Node.jsを使った本格的なWebアプリケーション開発。データベース連携やAPI設計も実践的に学習。</p>
+              </div>
+              <div class="hidden md:flex items-center justify-center md:order-1">
+                <div class="w-4 h-4 bg-cyber-cyan rounded-full relative z-10 shadow-lg shadow-cyber-cyan/50"></div>
+              </div>
+              <div class="mt-4 md:mt-0 md:pr-12 md:order-0 md:text-right">
+                <div class="bg-cyber-dark border border-cyber-cyan/30 rounded-lg p-4 font-mono text-sm">
+                  <div class="text-cyber-muted mb-2">// 習得スキル</div>
+                  <div class="flex flex-wrap gap-2 md:justify-end">
+                    <span class="bg-cyber-cyan/20 text-cyber-cyan px-2 py-1 rounded text-xs">React</span>
+                    <span class="bg-cyber-cyan/20 text-cyber-cyan px-2 py-1 rounded text-xs">Node.js</span>
+                    <span class="bg-cyber-cyan/20 text-cyber-cyan px-2 py-1 rounded text-xs">PostgreSQL</span>
+                    <span class="bg-cyber-cyan/20 text-cyber-cyan px-2 py-1 rounded text-xs">REST API</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="scroll-reveal relative md:grid md:grid-cols-2 md:gap-8 md:items-center md:pt-24" style="transition-delay: 0.4s;">
+              <div class="md:text-right md:pr-12">
+                <div class="inline-block bg-cyber-purple text-white font-mono font-bold px-4 py-2 rounded-full text-sm mb-4">
+                  MONTH 03
+                </div>
+                <h3 class="font-orbitron font-bold text-2xl mb-3">ポートフォリオ制作</h3>
+                <p class="text-cyber-gray">オリジナルアプリを企画から実装までを実践。チーム開発演習で実務スキルを磨き、転職活動に備える。</p>
+              </div>
+              <div class="hidden md:flex items-center justify-center">
+                <div class="w-4 h-4 bg-cyber-purple rounded-full relative z-10 shadow-lg shadow-cyber-purple/50"></div>
+              </div>
+              <div class="mt-4 md:mt-0 md:pl-12">
+                <div class="bg-cyber-dark border border-cyber-purple/30 rounded-lg p-4 font-mono text-sm">
+                  <div class="text-cyber-muted mb-2">// 習得スキル</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-cyber-purple/20 text-cyber-purple px-2 py-1 rounded text-xs">AWS</span>
+                    <span class="bg-cyber-purple/20 text-cyber-purple px-2 py-1 rounded text-xs">Docker</span>
+                    <span class="bg-cyber-purple/20 text-cyber-purple px-2 py-1 rounded text-xs">CI/CD</span>
+                    <span class="bg-cyber-purple/20 text-cyber-purple px-2 py-1 rounded text-xs">Agile</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 働きながらでも続けられる -->
+        <div class="scroll-reveal mt-16 bg-gradient-to-r from-cyber-dark to-cyber-darker border border-cyber-green/20 rounded-2xl p-8">
+          <h3 class="font-orbitron font-bold text-xl mb-6 text-center">
+            <span class="text-cyber-green">//</span> 働きながらでも続けられる仕組み
+          </h3>
+          <div class="grid sm:grid-cols-3 gap-6">
+            <div class="text-center">
+              <div class="w-16 h-16 bg-cyber-green/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div class="font-mono text-cyber-green text-2xl font-bold mb-2">2時間/日</div>
+              <p class="text-cyber-gray text-sm">1日の学習目安時間<br>スキマ時間でOK</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 bg-cyber-cyan/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-cyber-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+              </div>
+              <div class="font-mono text-cyber-cyan text-2xl font-bold mb-2">7:00-23:00</div>
+              <p class="text-cyber-gray text-sm">サポート対応時間<br>早朝・夜間もOK</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 bg-cyber-purple/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div class="font-mono text-cyber-purple text-2xl font-bold mb-2">100%</div>
+              <p class="text-cyber-gray text-sm">オンライン完結<br>通学不要</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- セクション4: 実績・口コミ -->
+  <section id="testimonials" class="py-24 relative stripe-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- セクションヘッダー -->
+      <div class="text-center mb-16 scroll-reveal">
+        <div class="font-mono text-cyber-cyan text-sm mb-4">// SUCCESS_STORIES</div>
+        <h2 class="font-orbitron font-bold text-3xl sm:text-4xl mb-4">
+          <span class="gradient-text">受講生</span>の声
+        </h2>
+        <p class="text-cyber-gray">実際にキャリアチェンジを成功させた先輩たちのストーリー</p>
+      </div>
+
+      <!-- 受講生の声カード -->
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        <!-- 受講生1 -->
+        <div class="scroll-reveal bg-cyber-dark border border-cyber-green/20 rounded-2xl p-6 card-hover">
+          <!-- Before/After -->
+          <div class="flex items-center gap-2 mb-6">
+            <div class="flex-1 bg-cyber-black rounded-lg p-3 text-center">
+              <div class="font-mono text-xs text-cyber-muted mb-1">BEFORE</div>
+              <div class="text-sm text-cyber-gray">営業職</div>
+              <div class="text-xs text-cyber-muted">年収 380万円</div>
+            </div>
+            <svg class="w-6 h-6 text-cyber-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+            <div class="flex-1 bg-cyber-green/10 border border-cyber-green/30 rounded-lg p-3 text-center">
+              <div class="font-mono text-xs text-cyber-green mb-1">AFTER</div>
+              <div class="text-sm text-white font-bold">Webエンジニア</div>
+              <div class="text-xs text-cyber-green">年収 520万円</div>
+            </div>
+          </div>
+          <!-- プロフィール -->
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-cyber-green to-cyber-cyan rounded-full flex items-center justify-center text-cyber-black font-bold text-xl">
+              T.K
+            </div>
+            <div>
+              <div class="font-bold">田中 健太さん</div>
+              <div class="text-sm text-cyber-muted">28歳・男性</div>
+            </div>
+          </div>
+          <!-- コメント -->
+          <p class="text-cyber-gray text-sm leading-relaxed">
+            「独学で3回挫折しましたが、CodeCraftでは専属メンターのおかげで最後までやり切れました。今は自社開発企業で、毎日楽しくコードを書いています。」
+          </p>
+          <!-- 年収UP -->
+          <div class="mt-4 pt-4 border-t border-cyber-green/20">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-cyber-muted">年収UP</span>
+              <span class="font-orbitron font-bold text-cyber-green">+140万円</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 受講生2 -->
+        <div class="scroll-reveal bg-cyber-dark border border-cyber-cyan/20 rounded-2xl p-6 card-hover" style="transition-delay: 0.1s;">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="flex-1 bg-cyber-black rounded-lg p-3 text-center">
+              <div class="font-mono text-xs text-cyber-muted mb-1">BEFORE</div>
+              <div class="text-sm text-cyber-gray">事務職</div>
+              <div class="text-xs text-cyber-muted">年収 320万円</div>
+            </div>
+            <svg class="w-6 h-6 text-cyber-cyan flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+            <div class="flex-1 bg-cyber-cyan/10 border border-cyber-cyan/30 rounded-lg p-3 text-center">
+              <div class="font-mono text-xs text-cyber-cyan mb-1">AFTER</div>
+              <div class="text-sm text-white font-bold">フロントエンド</div>
+              <div class="text-xs text-cyber-cyan">年収 480万円</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-cyber-cyan to-cyber-purple rounded-full flex items-center justify-center text-cyber-black font-bold text-xl">
+              M.S
+            </div>
+            <div>
+              <div class="font-bold">佐藤 美咲さん</div>
+              <div class="text-sm text-cyber-muted">32歳・女性</div>
+            </div>
+          </div>
+          <p class="text-cyber-gray text-sm leading-relaxed">
+            「子育てしながらの学習は不安でしたが、オンライン完結だから夜間でも学べました。今はフルリモートで働けて、家族との時間も増えました。」
+          </p>
+          <div class="mt-4 pt-4 border-t border-cyber-cyan/20">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-cyber-muted">年収UP</span>
+              <span class="font-orbitron font-bold text-cyber-cyan">+160万円</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 受講生3 -->
+        <div class="scroll-reveal bg-cyber-dark border border-cyber-purple/20 rounded-2xl p-6 card-hover" style="transition-delay: 0.2s;">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="flex-1 bg-cyber-black rounded-lg p-3 text-center">
+              <div class="font-mono text-xs text-cyber-muted mb-1">BEFORE</div>
+              <div class="text-sm text-cyber-gray">飲食店勤務</div>
+              <div class="text-xs text-cyber-muted">年収 280万円</div>
+            </div>
+            <svg class="w-6 h-6 text-cyber-purple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+            <div class="flex-1 bg-cyber-purple/10 border border-cyber-purple/30 rounded-lg p-3 text-center">
+              <div class="font-mono text-xs text-cyber-purple mb-1">AFTER</div>
+              <div class="text-sm text-white font-bold">バックエンド</div>
+              <div class="text-xs text-cyber-purple">年収 450万円</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-cyber-purple to-cyber-green rounded-full flex items-center justify-center text-white font-bold text-xl">
+              R.Y
+            </div>
+            <div>
+              <div class="font-bold">山本 亮太さん</div>
+              <div class="text-sm text-cyber-muted">25歳・男性</div>
+            </div>
+          </div>
+          <p class="text-cyber-gray text-sm leading-relaxed">
+            「完全未経験で不安でしたが、基礎から丁寧に教えてもらえました。転職活動も手厚くサポートしてもらい、第一志望の会社に内定をもらえました。」
+          </p>
+          <div class="mt-4 pt-4 border-t border-cyber-purple/20">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-cyber-muted">年収UP</span>
+              <span class="font-orbitron font-bold text-cyber-purple">+170万円</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数字で見る実績 -->
+      <div class="scroll-reveal">
+        <div class="text-center mb-8">
+          <div class="font-mono text-cyber-green text-sm mb-2">// ACHIEVEMENTS</div>
+          <h3 class="font-orbitron font-bold text-2xl">数字で見る<span class="text-cyber-green">CodeCraft</span></h3>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-cyber-dark border border-cyber-green/30 rounded-xl p-6 text-center card-hover">
+            <div class="font-orbitron font-black text-4xl text-cyber-green mb-2 count-up" data-target="98">0</div>
+            <div class="font-mono text-xs text-cyber-muted">転職成功率</div>
+            <div class="text-cyber-green text-sm">%</div>
+          </div>
+          <div class="bg-cyber-dark border border-cyber-cyan/30 rounded-xl p-6 text-center card-hover">
+            <div class="font-orbitron font-black text-4xl text-cyber-cyan mb-2 count-up" data-target="96">0</div>
+            <div class="font-mono text-xs text-cyber-muted">受講満足度</div>
+            <div class="text-cyber-cyan text-sm">%</div>
+          </div>
+          <div class="bg-cyber-dark border border-cyber-purple/30 rounded-xl p-6 text-center card-hover">
+            <div class="font-orbitron font-black text-4xl text-cyber-purple mb-2 count-up" data-target="120">0</div>
+            <div class="font-mono text-xs text-cyber-muted">現役講師数</div>
+            <div class="text-cyber-purple text-sm">名</div>
+          </div>
+          <div class="bg-cyber-dark border border-cyber-yellow/30 rounded-xl p-6 text-center card-hover">
+            <div class="font-orbitron font-black text-4xl text-cyber-yellow mb-2 count-up" data-target="300">0</div>
+            <div class="font-mono text-xs text-cyber-muted">提携企業数</div>
+            <div class="text-cyber-yellow text-sm">社+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- セクション5: CTA + FAQ -->
+  <section id="faq" class="py-24 relative">
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- FAQ -->
+      <div class="mb-24">
+        <div class="text-center mb-12 scroll-reveal">
+          <div class="font-mono text-cyber-cyan text-sm mb-4">// FAQ</div>
+          <h2 class="font-orbitron font-bold text-3xl sm:text-4xl mb-4">
+            よくある<span class="text-cyber-cyan">質問</span>
+          </h2>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+          <!-- FAQ 1 -->
+          <div class="scroll-reveal faq-item bg-cyber-dark border border-cyber-green/20 rounded-xl overflow-hidden">
+            <button class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-cyber-black/50 transition-colors">
+              <span class="font-bold flex items-center gap-3">
+                <span class="font-mono text-cyber-green text-sm">Q.</span>
+                本当に未経験でも大丈夫ですか？
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-cyber-green/20 flex items-center justify-center text-cyber-green transition-transform">
+                +
+              </span>
+            </button>
+            <div class="faq-answer px-6 pb-5">
+              <p class="text-cyber-gray pl-8">
+                はい、受講生の<span class="text-cyber-green font-bold">85%が完全未経験</span>からスタートしています。基礎文法から丁寧に教えるカリキュラムと、専属メンターによる個別サポートで、プログラミング未経験の方でも確実にスキルを身につけられます。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="scroll-reveal faq-item bg-cyber-dark border border-cyber-cyan/20 rounded-xl overflow-hidden" style="transition-delay: 0.1s;">
+            <button class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-cyber-black/50 transition-colors">
+              <span class="font-bold flex items-center gap-3">
+                <span class="font-mono text-cyber-cyan text-sm">Q.</span>
+                仕事と両立できますか？
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-cyber-cyan/20 flex items-center justify-center text-cyber-cyan transition-transform">
+                +
+              </span>
+            </button>
+            <div class="faq-answer px-6 pb-5">
+              <p class="text-cyber-gray pl-8">
+                もちろんです。受講生の<span class="text-cyber-cyan font-bold">70%以上が働きながら</span>学習しています。1日2時間程度の学習時間で無理なく進められるカリキュラム設計で、サポート対応も7:00〜23:00と早朝・夜間にも対応しています。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="scroll-reveal faq-item bg-cyber-dark border border-cyber-purple/20 rounded-xl overflow-hidden" style="transition-delay: 0.2s;">
+            <button class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-cyber-black/50 transition-colors">
+              <span class="font-bold flex items-center gap-3">
+                <span class="font-mono text-cyber-purple text-sm">Q.</span>
+                分割払いはできますか？
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-cyber-purple/20 flex items-center justify-center text-cyber-purple transition-transform">
+                +
+              </span>
+            </button>
+            <div class="faq-answer px-6 pb-5">
+              <p class="text-cyber-gray pl-8">
+                はい、<span class="text-cyber-purple font-bold">最大24回までの分割払い</span>に対応しています。月々15,000円〜からスタート可能です。また、教育訓練給付金制度の対象コースもあり、最大70%の給付を受けられる場合があります。詳しくは無料カウンセリングでご相談ください。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="scroll-reveal faq-item bg-cyber-dark border border-cyber-yellow/20 rounded-xl overflow-hidden" style="transition-delay: 0.3s;">
+            <button class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-cyber-black/50 transition-colors">
+              <span class="font-bold flex items-center gap-3">
+                <span class="font-mono text-cyber-yellow text-sm">Q.</span>
+                転職サポートはどのような内容ですか？
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-cyber-yellow/20 flex items-center justify-center text-cyber-yellow transition-transform">
+                +
+              </span>
+            </button>
+            <div class="faq-answer px-6 pb-5">
+              <p class="text-cyber-gray pl-8">
+                履歴書・職務経歴書の添削、面接対策、企業紹介まで<span class="text-cyber-yellow font-bold">完全無料</span>でサポートします。提携企業300社以上への推薦制度があり、内定が出るまで無期限でサポートを継続します。
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="scroll-reveal faq-item bg-cyber-dark border border-cyber-green/20 rounded-xl overflow-hidden" style="transition-delay: 0.4s;">
+            <button class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-cyber-black/50 transition-colors">
+              <span class="font-bold flex items-center gap-3">
+                <span class="font-mono text-cyber-green text-sm">Q.</span>
+                途中で挫折しそうになったらどうすればいいですか？
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-cyber-green/20 flex items-center justify-center text-cyber-green transition-transform">
+                +
+              </span>
+            </button>
+            <div class="faq-answer px-6 pb-5">
+              <p class="text-cyber-gray pl-8">
+                専属メンターが週2回の面談であなたの学習状況を把握し、<span class="text-cyber-green font-bold">モチベーション維持をサポート</span>します。また、同期の仲間と切磋琢磨できるコミュニティもあるので、一人で孤独に学習することはありません。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ラストCTA -->
+      <div id="cta" class="scroll-reveal">
+        <div class="relative overflow-hidden rounded-3xl">
+          <!-- 背景グラデーション -->
+          <div class="absolute inset-0 bg-gradient-to-br from-cyber-green/20 via-cyber-cyan/10 to-cyber-purple/20"></div>
+          <div class="absolute inset-0 grid-bg opacity-50"></div>
+
+          <!-- コンテンツ -->
+          <div class="relative z-10 px-6 py-16 md:py-24 text-center">
+            <div class="max-w-3xl mx-auto">
+              <div class="font-mono text-cyber-green text-sm mb-4 animate-pulse">
+                &gt; READY_TO_START?
+              </div>
+              <h2 class="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl mb-6 leading-tight">
+                まずは<span class="gradient-text">無料体験</span>から<br>始めてみませんか？
+              </h2>
+              <p class="text-cyber-gray text-lg mb-8 max-w-xl mx-auto">
+                30分の無料カウンセリングで、あなたに最適な学習プランをご提案します。<br>
+                無理な勧誘は一切ありません。
+              </p>
+
+              <!-- CTAボタン -->
+              <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="#hero" class="glow-btn inline-flex items-center justify-center gap-2 bg-cyber-green text-cyber-black font-bold px-8 py-4 rounded-lg font-mono text-lg hover:bg-cyber-cyan transition-all">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  無料カウンセリング予約
+                </a>
+                <a href="#hero" class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-cyber-cyan text-cyber-cyan font-bold px-8 py-4 rounded-lg font-mono text-lg hover:bg-cyber-cyan/10 transition-all">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                  </svg>
+                  資料を請求する
+                </a>
+              </div>
+
+              <!-- 安心ポイント -->
+              <div class="flex flex-wrap justify-center gap-6 text-sm text-cyber-muted font-mono">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-cyber-green" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  完全無料
+                </span>
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-cyber-green" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  オンライン対応
+                </span>
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-cyber-green" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                  しつこい勧誘なし
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="py-12 border-t border-cyber-green/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <span class="font-orbitron font-bold text-xl text-cyber-green">&lt;/&gt;</span>
+          <span class="font-orbitron font-bold text-lg">CodeCraft Academy</span>
+        </div>
+        <div class="flex gap-6 text-sm text-cyber-muted font-mono">
+          <a href="#" class="hover:text-cyber-green transition-colors">利用規約</a>
+          <a href="#" class="hover:text-cyber-green transition-colors">プライバシー</a>
+          <a href="#" class="hover:text-cyber-green transition-colors">特定商取引法</a>
+          <a href="#" class="hover:text-cyber-green transition-colors">運営会社</a>
+        </div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-cyber-dark text-center">
+        <p class="font-mono text-xs text-cyber-muted">
+          © 2024 CodeCraft Academy. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // スクロールリビールアニメーション
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+
+          // カウントアップアニメーション
+          const countUps = entry.target.querySelectorAll('.count-up');
+          countUps.forEach(counter => {
+            const target = parseInt(counter.dataset.target);
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+              current += step;
+              if (current < target) {
+                counter.textContent = Math.floor(current).toLocaleString();
+                requestAnimationFrame(updateCounter);
+              } else {
+                counter.textContent = target.toLocaleString();
+              }
+            };
+
+            updateCounter();
+          });
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ヒーローセクションのカウントアップ（即時実行）
+    document.querySelectorAll('#hero .count-up').forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      const duration = 2000;
+      const step = target / (duration / 16);
+      let current = 0;
+
+      const updateCounter = () => {
+        current += step;
+        if (current < target) {
+          counter.textContent = Math.floor(current).toLocaleString();
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = target.toLocaleString();
+        }
+      };
+
+      setTimeout(updateCounter, 500);
+    });
+
+    // FAQアコーディオン
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isActive = item.classList.contains('active');
+
+        // 全て閉じる
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+        // クリックしたものを開く（閉じていた場合）
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // スムーススクロール
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // ナビゲーションの背景変更
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        nav.classList.add('shadow-lg', 'shadow-cyber-green/5');
+      } else {
+        nav.classList.remove('shadow-lg', 'shadow-cyber-green/5');
+      }
+    });
+  </script>
+</body>
+</html>

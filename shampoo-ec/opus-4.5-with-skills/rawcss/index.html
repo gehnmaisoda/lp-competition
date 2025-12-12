@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIÈRE - サロン級ヘアケア</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="hero__bg-pattern"></div>
+    <div class="hero__floating-elements">
+      <div class="hero__bubble hero__bubble--1"></div>
+      <div class="hero__bubble hero__bubble--2"></div>
+      <div class="hero__bubble hero__bubble--3"></div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav__logo">
+        <span class="nav__logo-text">LUMIÈRE</span>
+        <span class="nav__logo-sub">hair care</span>
+      </div>
+      <ul class="nav__links">
+        <li><a href="#features">特徴</a></li>
+        <li><a href="#reviews">お客様の声</a></li>
+        <li><a href="#purchase">ご購入</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__content">
+      <div class="hero__text">
+        <p class="hero__label">SALON QUALITY AT HOME</p>
+        <h1 class="hero__title">
+          乾燥ダメージ髪が、<br>
+          <span class="hero__title-accent">指通りさらさら</span>の<br>
+          ツヤ髪に。
+        </h1>
+        <p class="hero__subtitle">サロン級ケアを、毎日のバスタイムで。</p>
+        <div class="hero__cta-group">
+          <a href="#purchase" class="btn btn--primary">
+            <span class="btn__text">今すぐ購入</span>
+            <span class="btn__icon">→</span>
+          </a>
+          <div class="hero__offer">
+            <span class="hero__offer-badge">初回限定</span>
+            <span class="hero__offer-text">50%OFF</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__product">
+          <div class="hero__product-glow"></div>
+          <div class="hero__product-image">
+            <div class="product-placeholder">
+              <div class="product-placeholder__bottle">
+                <div class="product-placeholder__cap"></div>
+                <div class="product-placeholder__body">
+                  <span class="product-placeholder__brand">L</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__product-reflection"></div>
+        </div>
+        <div class="hero__after-image">
+          <div class="after-placeholder">
+            <div class="after-placeholder__hair"></div>
+            <div class="after-placeholder__shine"></div>
+          </div>
+          <span class="hero__after-label">使用後イメージ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll-indicator">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Wave Divider -->
+  <div class="wave-divider wave-divider--cream">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- ========== CONCERNS SECTION ========== -->
+  <section class="concerns" id="concerns">
+    <div class="container">
+      <div class="concerns__header">
+        <span class="section-label">YOUR CONCERNS</span>
+        <h2 class="section-title">こんなお悩み、<br>ありませんか？</h2>
+      </div>
+
+      <div class="concerns__grid">
+        <div class="concern-card">
+          <div class="concern-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M24 4c-8 12-16 20-16 28a16 16 0 0032 0c0-8-8-16-16-28z"/>
+              <path d="M20 28c0 2.2 1.8 4 4 4s4-1.8 4-4" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <h3 class="concern-card__title">パサつき</h3>
+          <p class="concern-card__text">髪の水分が失われ、<br>ツヤのないパサパサ髪に</p>
+        </div>
+
+        <div class="concern-card">
+          <div class="concern-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8 24c8-8 8 8 16 0s8 8 16 0"/>
+              <path d="M8 32c8-8 8 8 16 0s8 8 16 0"/>
+              <path d="M8 16c8-8 8 8 16 0s8 8 16 0"/>
+            </svg>
+          </div>
+          <h3 class="concern-card__title">うねり</h3>
+          <p class="concern-card__text">湿気でうねって<br>まとまらない髪</p>
+        </div>
+
+        <div class="concern-card">
+          <div class="concern-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="24" r="16"/>
+              <path d="M18 20l4 4-4 4M26 20l4 4-4 4"/>
+            </svg>
+          </div>
+          <h3 class="concern-card__title">カラーダメージ</h3>
+          <p class="concern-card__text">繰り返すカラーで<br>傷んだ毛先</p>
+        </div>
+
+        <div class="concern-card">
+          <div class="concern-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="20" r="12"/>
+              <path d="M12 36c0-6.6 5.4-12 12-12s12 5.4 12 12"/>
+              <circle cx="20" cy="18" r="2" fill="currentColor"/>
+              <circle cx="28" cy="18" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="concern-card__title">頭皮のかゆみ</h3>
+          <p class="concern-card__text">乾燥や刺激による<br>頭皮トラブル</p>
+        </div>
+      </div>
+
+      <div class="concerns__problem">
+        <div class="problem-box">
+          <div class="problem-box__question">
+            <span class="problem-box__q">Q.</span>
+            <h3>なぜ市販のシャンプーでは<br>ダメなのでしょうか？</h3>
+          </div>
+          <div class="problem-box__answer">
+            <p>多くの市販シャンプーには、泡立ちを良くするための<strong>強い洗浄成分</strong>が含まれています。</p>
+            <p>これらは汚れだけでなく、髪に必要な<strong>油分や水分まで奪ってしまう</strong>ことがあります。</p>
+            <div class="problem-box__highlight">
+              <span class="problem-box__icon">💡</span>
+              <p>あなたの髪がまとまらない本当の理由は、<br><strong>「洗いすぎ」</strong>かもしれません。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave Divider -->
+  <div class="wave-divider wave-divider--teal">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,40 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- ========== FEATURES SECTION ========== -->
+  <section class="features" id="features">
+    <div class="features__bg-accent"></div>
+    <div class="container">
+      <div class="features__header">
+        <span class="section-label section-label--light">FEATURES</span>
+        <h2 class="section-title section-title--light">LUMIÈREが選ばれる<br><span>3つの理由</span></h2>
+      </div>
+
+      <div class="features__list">
+        <div class="feature-item">
+          <div class="feature-item__number">01</div>
+          <div class="feature-item__content">
+            <div class="feature-item__tag">洗浄成分</div>
+            <h3 class="feature-item__title">低刺激アミノ酸系<br>洗浄成分</h3>
+            <p class="feature-item__text">髪と頭皮に優しいアミノ酸系洗浄成分を採用。必要な潤いを残しながら、汚れだけをやさしく落とします。</p>
+          </div>
+          <div class="feature-item__visual">
+            <div class="feature-visual feature-visual--bubbles">
+              <div class="bubble-animation">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-item feature-item--reverse">
+          <div class="feature-item__number">02</div>
+          <div class="feature-item__content">
+            <div class="feature-item__tag">補修成分</div>
+            <h3 class="feature-item__title">アルガンオイル &<br>ケラチン配合</h3>
+            <p class="feature-item__text">モロッコ産アルガンオイルと浸透型ケラチンが、ダメージを受けた髪の内部から補修。芯から強い髪へ導きます。</p>
+          </div>
+          <div class="feature-item__visual">
+            <div class="feature-visual feature-visual--oil">
+              <div class="oil-drop"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-item__number">03</div>
+          <div class="feature-item__content">
+            <div class="feature-item__tag">香り・テクスチャ</div>
+            <h3 class="feature-item__title">ホワイトフローラルの<br>上質な香り</h3>
+            <p class="feature-item__text">調香師が手がけた、ジャスミンとミュゲをベースにした香り。バスタイムを特別なリラックスタイムに。</p>
+          </div>
+          <div class="feature-item__visual">
+            <div class="feature-visual feature-visual--flower">
+              <div class="flower-petals">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Flow -->
+      <div class="process">
+        <h3 class="process__title">髪の変化プロセス</h3>
+        <div class="process__flow">
+          <div class="process__step">
+            <div class="process__icon">🧴</div>
+            <span>洗う</span>
+          </div>
+          <div class="process__arrow">→</div>
+          <div class="process__step">
+            <div class="process__icon">✨</div>
+            <span>補修</span>
+          </div>
+          <div class="process__arrow">→</div>
+          <div class="process__step">
+            <div class="process__icon">🛡️</div>
+            <span>コーティング</span>
+          </div>
+          <div class="process__arrow">→</div>
+          <div class="process__step process__step--final">
+            <div class="process__icon">💫</div>
+            <span>まとまり</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🌿</div>
+          <span>ノンシリコン</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🧪</div>
+          <span>パラベンフリー</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🇯🇵</div>
+          <span>日本製</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🐰</div>
+          <span>動物実験なし</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave Divider -->
+  <div class="wave-divider wave-divider--cream-reverse">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C180,20 360,100 540,60 C720,20 900,100 1080,60 C1260,20 1380,40 1440,60 L1440,0 L0,0 Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- ========== REVIEWS SECTION ========== -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews__header">
+        <span class="section-label">REVIEWS</span>
+        <h2 class="section-title">お客様の声</h2>
+      </div>
+
+      <!-- Before/After -->
+      <div class="before-after">
+        <div class="before-after__item">
+          <div class="before-after__images">
+            <div class="before-after__image before-after__image--before">
+              <div class="ba-placeholder ba-placeholder--before">
+                <div class="ba-hair ba-hair--damaged"></div>
+              </div>
+              <span class="before-after__label">Before</span>
+            </div>
+            <div class="before-after__arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <div class="before-after__image before-after__image--after">
+              <div class="ba-placeholder ba-placeholder--after">
+                <div class="ba-hair ba-hair--healthy"></div>
+                <div class="ba-shine"></div>
+              </div>
+              <span class="before-after__label">After</span>
+            </div>
+          </div>
+          <p class="before-after__caption">※個人の感想です。効果には個人差があります。</p>
+        </div>
+      </div>
+
+      <!-- Review Cards -->
+      <div class="reviews__grid">
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">
+              <span>A</span>
+            </div>
+            <div class="review-card__info">
+              <span class="review-card__name">A.S様</span>
+              <span class="review-card__meta">30代・カラーダメージ髪</span>
+            </div>
+            <div class="review-card__rating">★★★★★</div>
+          </div>
+          <p class="review-card__text">「毎月カラーをしていて毛先のパサつきが悩みでした。LUMIÈREを使い始めて<strong>2週間で指通りが変わった</strong>のを実感。今では美容師さんにも褒められます！」</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">
+              <span>M</span>
+            </div>
+            <div class="review-card__info">
+              <span class="review-card__name">M.K様</span>
+              <span class="review-card__meta">40代・うねり・くせ毛</span>
+            </div>
+            <div class="review-card__rating">★★★★★</div>
+          </div>
+          <p class="review-card__text">「梅雨時期は髪が爆発して大変でしたが、このシャンプーに変えてから<strong>うねりが落ち着いて</strong>、朝のスタイリングが楽になりました。香りも上品で気に入っています。」</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">
+              <span>Y</span>
+            </div>
+            <div class="review-card__info">
+              <span class="review-card__name">Y.T様</span>
+              <span class="review-card__meta">20代・頭皮の乾燥</span>
+            </div>
+            <div class="review-card__rating">★★★★☆</div>
+          </div>
+          <p class="review-card__text">「頭皮のかゆみに悩んでいましたが、低刺激なのにしっかり洗えている感じがします。<strong>かゆみが減って</strong>、フケも気にならなくなりました。」</p>
+        </div>
+      </div>
+
+      <!-- Expert Comment -->
+      <div class="expert-comment">
+        <div class="expert-comment__badge">PROFESSIONAL VOICE</div>
+        <div class="expert-comment__content">
+          <div class="expert-comment__avatar">
+            <div class="expert-avatar-placeholder">
+              <span>👨‍🔬</span>
+            </div>
+          </div>
+          <div class="expert-comment__text">
+            <p class="expert-comment__quote">「アミノ酸系洗浄成分とアルガンオイルの組み合わせは、ダメージヘアのケアに非常に効果的です。サロンでもお客様におすすめしています。」</p>
+            <div class="expert-comment__author">
+              <span class="expert-comment__name">田中 健一</span>
+              <span class="expert-comment__title">表参道 HAIR SALON BLOOM オーナースタイリスト</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave Divider -->
+  <div class="wave-divider wave-divider--gold">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,80 C360,40 720,100 1080,60 C1260,40 1380,50 1440,40 L1440,120 L0,120 Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- ========== PURCHASE SECTION ========== -->
+  <section class="purchase" id="purchase">
+    <div class="purchase__bg-pattern"></div>
+    <div class="container">
+      <div class="purchase__header">
+        <span class="section-label section-label--gold">SPECIAL OFFER</span>
+        <h2 class="section-title">今だけの特別価格</h2>
+      </div>
+
+      <div class="pricing">
+        <div class="pricing__card pricing__card--single">
+          <div class="pricing__badge">お試し</div>
+          <h3 class="pricing__title">単品購入</h3>
+          <div class="pricing__product">シャンプー 300ml</div>
+          <div class="pricing__price">
+            <span class="pricing__price-original">¥4,980</span>
+            <span class="pricing__price-current">¥3,980</span>
+            <span class="pricing__price-tax">（税込）</span>
+          </div>
+          <ul class="pricing__features">
+            <li>✓ 送料 ¥550</li>
+          </ul>
+          <a href="#" class="btn btn--secondary">カートに入れる</a>
+        </div>
+
+        <div class="pricing__card pricing__card--subscription">
+          <div class="pricing__ribbon">人気No.1</div>
+          <div class="pricing__badge pricing__badge--gold">定期便</div>
+          <h3 class="pricing__title">毎月届く定期コース</h3>
+          <div class="pricing__product">シャンプー 300ml × 毎月</div>
+          <div class="pricing__price">
+            <span class="pricing__price-original">¥4,980</span>
+            <span class="pricing__price-current">¥2,490</span>
+            <span class="pricing__price-tax">（税込）</span>
+          </div>
+          <div class="pricing__discount">初回50%OFF</div>
+          <ul class="pricing__features">
+            <li>✓ 送料無料</li>
+            <li>✓ 2回目以降も20%OFF</li>
+            <li>✓ いつでも解約OK</li>
+            <li>✓ 30日間全額返金保証</li>
+          </ul>
+          <a href="#" class="btn btn--primary btn--large">
+            <span class="btn__text">定期コースで申し込む</span>
+            <span class="btn__icon">→</span>
+          </a>
+        </div>
+
+        <div class="pricing__card pricing__card--set">
+          <div class="pricing__badge">セット</div>
+          <h3 class="pricing__title">シャンプー＆トリートメント</h3>
+          <div class="pricing__product">各300ml セット</div>
+          <div class="pricing__price">
+            <span class="pricing__price-original">¥9,960</span>
+            <span class="pricing__price-current">¥6,980</span>
+            <span class="pricing__price-tax">（税込）</span>
+          </div>
+          <ul class="pricing__features">
+            <li>✓ 送料無料</li>
+            <li>✓ ¥2,980お得</li>
+          </ul>
+          <a href="#" class="btn btn--secondary">カートに入れる</a>
+        </div>
+      </div>
+
+      <!-- How to Use -->
+      <div class="how-to-use">
+        <h3 class="how-to-use__title">使い方はとっても簡単</h3>
+        <div class="how-to-use__steps">
+          <div class="how-to-use__step">
+            <div class="how-to-use__icon">1</div>
+            <p>普段のシャンプーを<br><strong>LUMIÈREに置き換える</strong>だけ</p>
+          </div>
+          <div class="how-to-use__step">
+            <div class="how-to-use__icon">2</div>
+            <p>適量を手に取り<br><strong>やさしく頭皮をマッサージ</strong></p>
+          </div>
+          <div class="how-to-use__step">
+            <div class="how-to-use__icon">3</div>
+            <p>しっかりすすいで<br><strong>完了！</strong></p>
+          </div>
+        </div>
+        <p class="how-to-use__note">※1日1回のご使用をおすすめします</p>
+      </div>
+
+      <!-- Final CTA -->
+      <div class="final-cta">
+        <div class="final-cta__content">
+          <div class="final-cta__badge">🎁 期間限定キャンペーン</div>
+          <h3 class="final-cta__title">今なら初回<span>50%OFF</span><br>＋30日間返金保証付き</h3>
+          <p class="final-cta__text">お肌に合わなかった場合は、開封後でも全額返金いたします。<br>この機会にぜひお試しください。</p>
+          <a href="#" class="btn btn--primary btn--xlarge">
+            <span class="btn__text">特別価格で試してみる</span>
+            <span class="btn__icon">→</span>
+          </a>
+          <p class="final-cta__note">※キャンペーンは予告なく終了する場合があります</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__brand">
+          <span class="footer__logo">LUMIÈRE</span>
+          <p class="footer__tagline">サロン級ケアを、毎日のバスタイムで。</p>
+        </div>
+        <div class="footer__links">
+          <a href="#">特定商取引法に基づく表記</a>
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">お問い合わせ</a>
+        </div>
+      </div>
+      <p class="footer__copyright">© 2024 LUMIÈRE. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.concern-card, .feature-item, .review-card, .pricing__card, .how-to-use__step').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
